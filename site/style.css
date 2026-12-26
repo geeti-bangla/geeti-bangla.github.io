@@ -534,4 +534,3 @@ main .fbody h2{margin:2px 0 10px;font:400 1.35rem/1.4 var(--serif)}main .fbody h
 .litems{max-width:760px}.litem{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}.litem .go b{display:block}.litem.on{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}.litem.on b{color:var(--alta)}.litem .go a{overflow-wrap:anywhere}
 .found{margin-bottom:20px}.newlist+h2,.own{margin-top:20px}#deck{grid-template-columns:minmax(120px,300px) 1fr auto auto}
 @media(max-width:820px){.findrow.own,.newlist .findrow{flex-wrap:nowrap}#deck{grid-template-columns:1fr auto auto}}
-footer .rights{font-weight:600}

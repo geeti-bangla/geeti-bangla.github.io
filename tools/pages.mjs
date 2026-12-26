@@ -29,7 +29,7 @@ const page=(file,title,desc,hash,body)=>{
 ${body}
 <p class="wgo"><a href="./#${hash}">গীতিতে খুলুন — শুনে শুনে শিখুন</a></p>
 </div></main>
-<footer><p class="fine">গীতি — বিনামূল্যে বাংলা শেখা। <a href="./">পুরো সাইট</a> · <a href="privacy.html">গোপনীয়তা</a> · <a href="licence.html">স্বত্ব ও লাইসেন্স</a></p><p class="fine">© ২০২৬ আল হাসিব রিজন। সর্বস্বত্ব সংরক্ষিত।</p></footer>
+<footer><p class="fine">গীতি — বিনামূল্যে বাংলা শেখা। <a href="./">পুরো সাইট</a> · <a href="privacy.html">গোপনীয়তা</a> · <a href="licence.html">স্বত্ব ও লাইসেন্স</a></p><p class="fine">© ২০২৬ গীতি। সর্বস্বত্ব সংরক্ষিত।</p></footer>
 </body></html>`;
   fs.writeFileSync(S+file,html);return file};
 const out=[];
