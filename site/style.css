@@ -538,3 +538,4 @@ main .fbody h2{margin:2px 0 10px;font:400 1.35rem/1.4 var(--serif)}main .fbody h
 .kr{display:flex;align-items:center;min-width:0;break-inside:avoid}.kr>:first-child{flex:1;min-width:0}.ks{flex:none}.list .kr,.wlist .kr,.chaps .kr{border-bottom:1px solid var(--line)}.kr>a,.list .kr>.track,.kr>.chap{border-bottom:0}
 .shelf .kr{display:grid;position:relative}.shelf .cover{width:100%}.shelf .ks{position:absolute;right:2px;bottom:2px;color:#fff}.shelf .cover .a{padding-right:30px}
 .keeps{display:flex;flex-wrap:wrap}.krows .insub{padding-left:32px}.keep .findrow{flex-wrap:wrap}.keep .findrow input{flex:1;min-width:0;width:0}.keep select{flex:1 0 100%;width:100%}.keep select[hidden]{display:none}.oldwords .keepb{display:flex;margin-top:14px}
+footer .rights{font-weight:600}

@@ -5,3 +5,4 @@ server/site
 *.jks
 .DS_Store
 .voices
+__pycache__/
