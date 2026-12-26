@@ -3,7 +3,7 @@ const ERA=[['early','ঊনবিংশ শতক ও শতকের গোড�
  ['mid','বিশ শতকের মাঝামাঝি','The middle of the twentieth century'],
  ['late','দেশভাগ ও একাত্তরের পরে','After Partition and 1971']];
 const yr=y=>T(bn(String(y)),String(y)),wYears=w=>yr(w[3])+'–'+(w[4]?yr(w[4]):T('বর্তমান','present'));
-const bookHere=t=>BOOKLIST.find(b=>b[1].normalize('NFC')===t.normalize('NFC'));
+const bookHere=(t,by)=>BOOKLIST.find(b=>b[1].normalize('NFC')===t.normalize('NFC')&&b[2].normalize('NFC')===by.normalize('NFC'));
 function writerRow(w){
   return h('a',{class:'wrow',href:'#library-writers',onclick:e=>{e.preventDefault();writerPage(w[0])}},
     h('b',{},T(w[1],w[2])),h('span',{class:'wyr'},wYears(w)),h('small',{},T(w[5],w[11])));
@@ -27,7 +27,7 @@ function writerPage(id){
   main.append(btn(T('সব লেখক','All writers'),()=>{document.body.classList.remove('reading');writersPage();scrollTo(0,0)},'alt'));
   main.append(h('header',{class:'whead'},h('h1',{},T(w[1],w[2])),h('p',{class:'wmeta'},wYears(w)+' · '+T(w[5],w[11]))));
   main.append(h('article',{class:'wlife'},...T(w[7],w[8]).split('\n').map(p=>h('p',{},p))));
-  const rows=w[9].map(([t,y,ten,nb,ne])=>{const b=bookHere(t),name=T(t,ten||t);
+  const rows=w[9].map(([t,y,ten,nb,ne])=>{const b=bookHere(t,w[1]),name=T(t,ten||t);
     return h('div',{class:'wwork'},h('span',{class:'wy'},y?yr(y):''),
       b?h('a',{href:'#library-books',onclick:async e=>{e.preventDefault();document.body.classList.remove('reading');reader(b[0],b[1],await loadBook(b[0]),()=>writerPage(id))}},name)
        :h('span',{},name,nb?h('small',{class:'wn'},T(nb,ne)):''),

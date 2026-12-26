@@ -167,7 +167,7 @@ function route(){let[t,s]=location.hash.slice(1).split('-');if(!TABS[t])t='home'
 addEventListener('hashchange',()=>route());
 
 if(window.self===window.top){
-  if('serviceWorker' in navigator&&!window.Capacitor&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&(!window.Capacitor||location.hostname.endsWith('.github.io'))&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
   const b=$('#install');let ev;const ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone;
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
   if(ios)b.hidden=false;
