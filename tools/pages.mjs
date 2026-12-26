@@ -6,7 +6,7 @@ const S='site/',R=process.env.REPO||'geeti-bangla/geeti-bangla.github.io',[RO,RN
 const w={};global.window=w;
 const load=f=>{try{eval(fs.readFileSync(S+f,'utf8'))}catch(e){}};
 ['config.js','data.js','books.js','writers-data.js'].forEach(load);
-const num=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),bare=n=>n.replace(/ \([^)]*\)$/,'');
+const num=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),bare=n=>n.replace(/ \((?![^)]*(?:পর্ব|ভাগ|সম্ভার|খণ্ড))[^)]*\)/,'');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const page=(file,title,desc,hash,body)=>{
   const html=`<!DOCTYPE html>

@@ -24,11 +24,15 @@ SKIP=re.compile(r'(নাম সূচী|নির্ঘণ্ট|বর্ণ�
 def roots(prefix):
     r=S.api(action='query',list='allpages',apprefix=prefix,apnamespace=0,aplimit='max',apfilterredir='nonredirects')
     return sorted({p['title'].split('/')[0] for p in r.get('query',{}).get('allpages',[])})
+# the run stops itself after this long, so what it has is kept; the next run goes on with what is still missing
+STOP=time.time()+60*int(os.environ.get('MINUTES','240'))
+late=lambda:time.time()>STOP
 def fetch(title):
     """every chapter, or None if any page failed to come"""
     subs=[s for s in S.subpages(title) if not SKIP.search(s)][:400]
     parts=[]
     for s in subs or [title]:
+        if late():print('   out of time:',title,flush=True);return None
         ls=S.text(s)
         if not ls:
             time.sleep(4);ls=S.text(s)
@@ -51,6 +55,7 @@ def main():
         open('site/texts.js','w',encoding='utf8').write('// Every poem, story and rhyme in the books here, by name.\nwindow.TEXTS='+json.dumps(TX,ensure_ascii=False,separators=(',',':'))+';\n')
         open(SO.META,'w',encoding='utf8').write('// Written by tools/shelf-order.py: the printed edition behind each Wikisource text, and what is missing from it.\nwindow.BOOKMETA='+json.dumps(meta,ensure_ascii=False,separators=(',',':'))+';\n')
     for b in BL:
+        if late():break
         m=meta.get(b[0])
         if not m or not(m['missing'] or m['more'] or m['pages'][0]>9):continue
         s=open(f'site/shelf/{b[0]}.js',encoding='utf8').read();k='}).'+b[0]+'='
@@ -60,6 +65,7 @@ def main():
         parts=put(b[0],new);b[4]=len(parts);b[5]=size(parts);print('filled',b[0],b[1],len(old),'→',len(parts),meta.get(b[0]),flush=True);save()
     have={KEY(b[1]) for b in BL};done=set();nid=max(int(b[0][1:]) for b in BL if b[0][0]=='b')
     for prefix,author in WANT:
+        if late():break
         author=N(author)
         rs=[r for r in roots(prefix) if KEY(r) not in have and r not in done]
         # an exact title, or the title with a bracketed author, year or volume after it; nothing longer
