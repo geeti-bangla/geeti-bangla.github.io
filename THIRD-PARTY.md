@@ -7,7 +7,7 @@ These parts are not covered by the [LICENSE](LICENSE) of গীতি. Each stay
 | Books `k000` to `k130` | `site/shelf/k*.js` | [bongboi](https://github.com/eedeidk/bongboi) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The works themselves are out of copyright |
 | Books `b01` onwards | `site/shelf/b*.js` | [Bengali Wikisource](https://bn.wikisource.org/) volunteers. Changed: chapters put in page order, page headers removed | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The works themselves are out of copyright |
 | Single words, spoken | fetched when the site is built | [Lingua Libre](https://lingualibre.org/) volunteers, Wikimedia Commons | CC0 and CC BY-SA 4.0, as marked on each file |
-| Sentences, spoken | `site/voice/` | A woman's voice, used with her permission. Made with OmniVoice (Apache 2.0) | Her voice may not be reused or cloned |
+| Letters, words and sentences, spoken | `site/voice/` | A woman's voice, used with her permission. Made with OmniVoice (Apache 2.0) | Her voice may not be reused or cloned |
 | Word list and suggestions | `site/kb-model.js` | [wordfreq](https://github.com/rspeer/wordfreq), with counts from the books above | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Keyboard maps জাতীয় (National) and প্রভাত (Probhat) | `site/kblayouts.js`, those two entries | [OpenBangla Keyboard](https://github.com/OpenBangla/OpenBangla-Keyboard) | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) |
 | Stories read aloud | streamed | Read by Tisha Mukherjee, recorded by Paramanu Sarkar, Wikimedia Commons | CC BY-SA 4.0 |
