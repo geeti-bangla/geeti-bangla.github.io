@@ -6,7 +6,8 @@ BASE,BEAT,PITCH=.37,.167,205.
 # signs and letters whose sound cannot stand alone are called by their names
 NAME={'ং':'অনুস্বার','ঃ':'বিসর্গ','ঁ':'চন্দ্রবিন্দু','ৎ':'খণ্ড ত','ঙ':'উঁয়ো','ঞ':'ইঁয়ো','য়':'অন্তঃস্থ অ'}
 NAME={unicodedata.normalize('NFC',k):v for k,v in NAME.items()}
-spoken=lambda t:NAME.get(unicodedata.normalize('NFC',t),t)
+YEAR={'১৯৫২':'উনিশশো বায়ান্ন'}
+spoken=lambda t:NAME.get(unicodedata.normalize('NFC',t)) or re.sub('[০-৯]+',lambda m:YEAR.get(m[0],m[0]),t)
 def syllables(t):
     n=0
     for w in re.findall(r'[\u0980-\u09ff\u200c\u200d]+',spoken(t)):

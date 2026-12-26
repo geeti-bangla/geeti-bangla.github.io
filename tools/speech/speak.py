@@ -32,7 +32,9 @@ REFL='ষোলোই ডিসেম্বরে সারা দেশ বি�
 def ref(v):
     f=f'tools/speech/ref/{v}.wav'
     if v!='l':return f,REF
-    a,sr=sf.read(f);sf.write('ref-l.wav',a[:int(6.35*sr)],sr);return 'ref-l.wav',REFL
+    a,sr=sf.read(f);sf.write('ref-1.wav',a[:int(6.35*sr)],sr)
+    # the sample is read quickly and the voice copies its pace, so slow the sample to a teacher's pace first
+    subprocess.run(['ffmpeg','-y','-v','error','-i','ref-1.wav','-af','atempo=.82','ref-l.wav'],check=True);return 'ref-l.wav',REFL
 P={v:m.create_voice_clone_prompt(ref_audio=ref(v)[0],ref_text=ref(v)[1]) for v in VS}
 def shape(w):
     """how long the voice itself lasts, and how high it sits"""

@@ -38,10 +38,10 @@ def even(job):
     # Bangla words often begin and end very softly, so look a little past the clear part of the voice
     s0,e0=edges(a,.008);s,e=max(s0,s-.1,0),min(e0,e+.25);a=a[max(0,int((s-HEAD)*SR)):int((e+TAIL)*SR)]
     # differences too small to hear are left alone, since every change costs a little clearness
-    beat=min(1.33,max(.74,1/slow)) if abs(math.log(slow))>.08 else 1
+    beat=min(1.45,max(.7,1/slow)) if abs(math.log(slow))>.08 else 1
     tone=min(1.13,max(.88,1/high)) if abs(math.log(high))>.04 else 1
-    if beat!=1 or tone!=1:
-        r=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'rubberband=tempo={1/beat}:pitch={tone}:formant=preserved:pitchq=quality:window=short','-f','f32le','-'],input=a.astype(np.float32).tobytes(),capture_output=True,check=True)
+    if beat!=1 or tone!=1:   # atempo keeps the consonants clearer than rubberband does, so rubberband only moves pitch
+        r=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',','.join([f'atempo={1/beat}']*(beat!=1)+[f'rubberband=pitch={tone}:formant=preserved:pitchq=quality']*(tone!=1)),'-f','f32le','-'],input=a.astype(np.float32).tobytes(),capture_output=True,check=True)
         a=np.frombuffer(r.stdout,np.float32).astype(float)
     a=a*10**((LOUD-loud(a))/20);top=np.abs(a).max()
     if top>.85:a=np.where(np.abs(a)>.6,np.sign(a)*(.6+.32*np.tanh((np.abs(a)-.6)/.32)),a)   # round the peaks, never clip
