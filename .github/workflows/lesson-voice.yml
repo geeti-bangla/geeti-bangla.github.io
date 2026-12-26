@@ -1,0 +1,37 @@
+# Scratch branch only: speaks the lines that have no sound yet and commits the packed clips to this branch. Publishes nothing.
+name: Lesson voice
+on: {push: {branches: ['claude/lesson-voice'], paths: ['tools/speech/lines.json', '.github/workflows/lesson-voice.yml']}}
+permissions: {contents: write}
+concurrency: {group: lesson-voice, cancel-in-progress: true}
+jobs:
+  speak:
+    strategy: {fail-fast: false, max-parallel: 14, matrix: {s: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q omnivoice soundfile sherpa-onnx praat-parselmouth
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          curl -sL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-bn-vosk-2026-02-09.tar.bz2 | tar xj
+      - run: python tools/speech/speak.py ${{ matrix.s }} 18 l
+        env: {STEPS: '24'}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'clips-${{ matrix.s }}', path: clips}
+  pack:
+    needs: speak
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy soundfile praat-parselmouth
+      - run: command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'clips-*', path: clips, merge-multiple: true}
+      - run: |
+          python3 tools/speech/pack.py && python3 tools/speech/even.py
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add site/voice tools/speech/unclear.json && git commit -qm "Lesson lines in the natural voice" && git push -q
