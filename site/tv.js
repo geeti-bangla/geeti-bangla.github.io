@@ -34,7 +34,9 @@ function tvPlay(i,pick=0){while(!pick&&tvList[i]?.out)i++;if(!tvList[i])return;t
 async function songsPage(){title(T('গানের ভাণ্ডার','The song house'),T('আশির দশকের ব্যান্ড থেকে আজকের গান, ঢাকা আর কলকাতা। একটি ক্যাসেট বেছে নিন।','From 80s bands to today, from Dhaka and Kolkata. Pick a cassette.'));
   const set=h('div',{class:'tv'}),scr=h('div',{class:'screen'}),idle=h('button',{class:'idle'},h('span',{class:'mark'},'গীতি'),h('span',{},T('একটা গান চালান','Play me something'))),now=h('div',{class:'now','aria-live':'polite'}),keys=h('div',{class:'knobs'}),wall=h('div',{class:'tapes'}),out=h('div');
   scr.append(idle);set.append(scr,h('div',{class:'panel'},now,keys));main.append(set,wall,out);let all;
-  try{all=await needSongs()}catch{out.append(h('p',{},T('গানের তালিকা নামানো গেল না। ইন্টারনেট দেখে আবার খুলুন।','The song list did not load. Check your connection and open the page again.')));return}
+  // the cassettes stand on the shelf at once; a tap before the list arrives is remembered
+  let pick=t=>{store.set('tape',{t:t[0],a:-1});[...wall.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(TAPES[i]===t)))};TAPES.forEach(t=>{const b=tape(t);b.onclick=()=>pick(t);wall.append(b)});
+  try{all=await needSongs()}catch{if(!set.isConnected)return;pick=t=>{store.set('tape',{t:t[0],a:-1});route()};out.append(h('p',{},T('গানের তালিকা নামানো গেল না। ইন্টারনেট দেখে আবার খুলুন।','The song list did not load. Check your connection and open the page again.')));return}
   if(!set.isConnected)return;const s=store.get('tape',{t:'db',a:-1});let q='',n=40,fav=new Set(store.get('songfav',[]));
   const show=()=>{const t=TAPES.find(t=>t[0]===s.t),f=q.normalize('NFC').toLowerCase().trim(),words=f.split(/\s+/).filter(Boolean),base=f?all:s.t==='fav'?all.filter(x=>fav.has(x.id)):all.filter(t?t[7]:()=>true),
      hay=x=>(x.bn+' '+x.en+' '+(x.a>=0?SONG_ARTISTS[x.a].slice(0,2).join(' '):'')).toLowerCase(),l=base.filter(x=>f?words.every(w=>hay(x).includes(w))||songSkelHas(f,hay(x)):s.a<0||x.a===s.a);
@@ -52,7 +54,7 @@ async function songsPage(){title(T('গানের ভাণ্ডার','The 
     if(x)now.replaceChildren(h('b',{},songName(x)),small(songBy(x)),h('a',{href:'https://www.youtube.com/watch?v='+x.id,target:'_blank',rel:'noopener'},T('YouTube-এ খুলুন','Open on YouTube')));mark()};
   now.append(h('b',{},T(`${num(all.length)}টি গান, ${num(SONG_ARTISTS.length)} জন শিল্পী ও দল`,`${num(all.length)} songs, ${num(SONG_ARTISTS.length)} artists and bands`)),small(T('শিল্পী ও প্রকাশকের নিজের চ্যানেল থেকে','From the artists’ and labels’ own channels')));
   keys.append(h('button',{'aria-label':T('আগের গান','Previous song'),onclick:()=>{let i=tvAt-1;while(tvList[i]?.out)i--;tvPlay(i,1)}},T('আগের','Back')),h('button',{class:'dial','aria-label':T('যেকোনো একটা','Surprise me'),onclick:any},T('যেকোনো','Any')),h('button',{'aria-label':T('পরের গান','Next song'),onclick:()=>tvPlay(tvAt+1)},T('পরের','Next')));
-  TAPES.forEach(t=>{const b=tape(t);b.onclick=()=>{s.t=t[0];s.a=-1;n=40;q=find.value='';store.set('tape',s);show();list.scrollIntoView({block:'start',behavior:'smooth'})};wall.append(b)});
+  pick=t=>{s.t=t[0];s.a=-1;n=40;q=find.value='';store.set('tape',s);show();list.scrollIntoView({block:'start',behavior:'smooth'})};
   const find=h('input',{type:'search',placeholder:T('গান বা শিল্পীর নাম, বাংলায় বা ইংরেজিতে','Song or artist, in Bangla or English'),'aria-label':T('গান খুঁজুন','Find a song')}),favs=h('button',{class:'chip',onclick:()=>{s.t='fav';s.a=-1;q=find.value='';show()}}),list=h('div'),keep_=()=>favs.textContent=T(`আমার পছন্দ (${num(fav.size)})`,`My songs (${fav.size})`);keep_();
   let tm;find.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{q=find.value;n=40;show()},180)};out.append(h('div',{class:'findrow'},find,favs),list);
   const want=sessionStorage.getItem('song');if(want){sessionStorage.removeItem('song');const x=all.find(x=>x.id===want);if(x){tvList=[x,...shuffle(all.filter(y=>y.a===x.a&&y!==x))];put();tvPlay(0)}}
