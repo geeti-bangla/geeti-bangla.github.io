@@ -117,7 +117,7 @@ const OLDWORDS=[
  ['প্রাচীন কাল, লেখা ১৯১৪','Deep time, told in 1914','একটি পাথরের আত্মকথা','A stone tells its life','মহেঞ্জোদারোর আবিষ্কারক রাখালদাস বন্দ্যোপাধ্যায় ইতিহাস লিখেছেন জাদুঘরের এক পাথরের মুখ দিয়ে।','Rakhaldas Banerji, who brought Mohenjo-daro to light, tells history through a stone in a museum.','k103','আমার সময়ের ধারণা নাই, সুতরাং আমার জন্ম-মুহূর্ত্ত হইতে কত কাল অতীত হইয়াছে তাহা আমি বলিতে পারি না। যতদূর স্মরণ আছে তাহাই বলিতেছি। শৈশবের কথা এইমাত্র মনে পড়ে যে, প্রশস্ত সমুদ্রসৈকতে আমি ও আমার ভ্রাতৃবর্গ খেলা করিয়া বেড়াইতাম']];
 function oldWordsPage(){
   title(T('সেকালের কলমে','In their own words'),T('ইতিহাস যাঁরা দেখেছেন বা খুঁজে বের করেছেন, তাঁদের নিজের লেখা। বানান যেমন ছিল, তেমনই আছে।','Passages by people who lived this history or dug it up, in the original Bangla with the old spelling kept.'));
-  main.append(h('div',{class:'oldwords'},...OLDWORDS.map(([wb,we,hb,he,b,e,id,q])=>{const k=BOOKLIST.find(x=>x[0]===id);return k?h('article',{},h('small',{},T(wb,we)),h('h2',{},T(hb,he)),h('p',{},T(b,e)),h('blockquote',{lang:'bn'},...q.split('\n').map(l=>h('p',{},l))),h('p',{class:'by'},`${bareName(k[1])}, ${k[2]} `),h('button',{class:'more',onclick:()=>openAt(id,q)},T('এখান থেকে পুরোটা পড়ুন','Read on from here'))):null}).filter(Boolean)))}
+  main.append(h('div',{class:'oldwords'},...OLDWORDS.map(o=>{const[wb,we,hb,he,b,e,id,q]=o,k=BOOKLIST.find(x=>x[0]===id);return k?h('article',{},h('small',{},T(wb,we)),h('h2',{},T(hb,he)),h('p',{},T(b,e)),h('blockquote',{lang:'bn'},...q.split('\n').map(l=>h('p',{},l))),h('p',{class:'by'},`${bareName(k[1])}, ${k[2]} `),h('button',{class:'more',onclick:()=>openAt(id,q)},T('এখান থেকে পুরোটা পড়ুন','Read on from here')),keepBtn(oldItem(o))):null}).filter(Boolean)))}
 
 // ---------- a guide to the shelves ----------
 // Wikisource titles carry the author or year in brackets; the shelf shows the bare name
@@ -141,7 +141,7 @@ const PATHS=[
 function guidePage(){
   title(T('কী পড়ব?','What shall I read?'),T(`${bn(BOOKLIST.length)}টি বইয়ের ভেতর দিয়ে ${bn(PATHS.length)}টি পথ। একটা বেছে নিয়ে শুরু করুন।`,`${PATHS.length} paths through ${BOOKLIST.length} books. Pick one and start.`));
   const back=()=>route(),at=Object.fromEntries(BOOKLIST.map(b=>[b[0],b])),last=BOOKLIST.filter(b=>store.get('pos-'+b[0],0)>0).slice(0,6);
-  const row=(b,note)=>h('button',{class:'gbook',onclick:()=>openAt(b[0],'',back)},h('b',{},bareName(b[1])),h('small',{},b[2]+(bookGap(b[0])?T(' · কিছু পাতা বাকি',' · some pages missing'):'')),note?h('span',{},note):'');
+  const row=(b,note)=>kept(h('button',{class:'gbook',onclick:()=>openAt(b[0],'',back)},h('b',{},bareName(b[1])),h('small',{},b[2]+(bookGap(b[0])?T(' · কিছু পাতা বাকি',' · some pages missing'):'')),note?h('span',{},note):''),bookItem(b));
   if(last.length){h2(T('যেখানে থেমেছিলেন','Where you stopped'));main.append(h('div',{class:'gpath'},...last.map(b=>row(b,T(`${bn(store.get('pos-'+b[0],0)+1)} নম্বর অংশে`,`At part ${store.get('pos-'+b[0],0)+1}`)))))}
   const secs=PATHS.map(([n,p,l])=>h('section',{},h('h2',{},T(...n)),h('p',{},T(...p)),h('div',{class:'gpath'},...l.split(';').map(x=>{const id=x.slice(0,x.indexOf(' ')),[b,e]=x.slice(id.length+1).split('|');return at[id]?row(at[id],T(b,e)):''}))));
   main.append(h('div',{class:'chips'},...PATHS.map(([n],i)=>h('button',{class:'chip',onclick:()=>secs[i].scrollIntoView({behavior:'smooth'})},T(...n)))),...secs);
