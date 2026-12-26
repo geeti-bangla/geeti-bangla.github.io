@@ -1,11 +1,11 @@
 # Speaks everything গীতি says in one natural voice (OmniVoice, Apache 2.0). The voices were designed from a
 # description, not copied from any person. Every clip is asked for at the same beat (pace.py), a speech recogniser
 # listens to each take, and the take that is clearest and nearest the common tempo and pitch is kept.
-# AGAIN=file.json reads only the lines numbered in that list, even if the site already has them.
-import os,sys,json,time,re,glob,math,subprocess,unicodedata,numpy as np,soundfile as sf,torch,sherpa_onnx,parselmouth
-sys.path.insert(0,'tools/speech');import pace
+# AGAIN=file.json reads only the lines numbered in that list, even if the site already has them; another SEED gives other takes.
+import os,sys,json,time,re,glob,math,subprocess,unicodedata,numpy as np,soundfile as sf,torch,sherpa_onnx
+sys.path.insert(0,'tools/speech');import pace,even
 from omnivoice import OmniVoice
-SH,N=int(sys.argv[1]),int(sys.argv[2]);VS=sys.argv[3] if len(sys.argv)>3 else 'wm';STEPS=int(os.environ.get('STEPS','32'));TAKES=int(os.environ.get('TAKES','4'));FRESH=os.environ.get('FRESH','')=='1';L=json.load(open('tools/speech/lines.json'));os.makedirs('clips',exist_ok=True)
+SH,N=int(sys.argv[1]),int(sys.argv[2]);VS=sys.argv[3] if len(sys.argv)>3 else 'wm';STEPS=int(os.environ.get('STEPS','32'));TAKES=int(os.environ.get('TAKES','4'));SEED=int(os.environ.get('SEED','0'));FRESH=os.environ.get('FRESH','')=='1';L=json.load(open('tools/speech/lines.json'));os.makedirs('clips',exist_ok=True)
 REF='আজ সকালে আমি নদীর ধারে হাঁটতে গিয়েছিলাম। আকাশ ছিল পরিষ্কার, আর বাতাসে ছিল শিউলি ফুলের গন্ধ।'
 G=lambda k:glob.glob(f'sherpa-onnx-streaming-zipformer-bn*/**/{k}',recursive=True)[0]
 R=sherpa_onnx.OnlineRecognizer.from_transducer(tokens=G('tokens.txt'),encoder=G('encoder*.onnx'),decoder=G('decoder*.onnx'),joiner=G('joiner*.onnx'),num_threads=2,decoding_method='modified_beam_search')
@@ -38,9 +38,7 @@ def ref(v):
 P={v:m.create_voice_clone_prompt(ref_audio=ref(v)[0],ref_text=ref(v)[1]) for v in VS}
 def shape(w):
     """how long the voice itself lasts, and how high it sits"""
-    k=240;e=np.sqrt((w[:len(w)//k*k].reshape(-1,k)**2).mean(1));o=np.where(e>e.max()*.04)[0]
-    f=parselmouth.Sound(w.astype(float),24000).to_pitch_ac(pitch_floor=90,pitch_ceiling=450).selected_array['frequency'];f=f[f>0]
-    return (o[-1]-o[0]+1)*.01,float(np.median(f)) if len(f)>4 else 0.
+    w=w.astype(float);s,e=even.edges(w);return e-s,even.height(w)
 def have(v):
     o=set()
     for c in range(0,len(L),60):
@@ -61,7 +59,7 @@ for n,(v,i) in enumerate(jobs):
         if time.time()>end and best is not None:break
         # before a whole sentence the voice takes a breath of about .58 s; leave room for it, it is trimmed later
         # (when a word came out rushed or dragged, the next take is given that much more or less room)
-        torch.manual_seed(1000*a+i);w=np.asarray(m.generate(text=text,language='bn',voice_clone_prompt=P[v],num_step=STEPS,duration=max(.5,want+.1+room))[0]).squeeze()
+        torch.manual_seed(10000*SEED+1000*a+i);w=np.asarray(m.generate(text=text,language='bn',voice_clone_prompt=P[v],num_step=STEPS,duration=max(.5,want+.1+room))[0]).squeeze()
         c,h=cer(say,w);d,f=shape(w);room=min(1.2,max(-.2,room+want-d));far=abs(math.log(d/want)),abs(math.log(f/pace.PITCH)) if f else .3
         # one letter gives the recogniser too little to go on, so its verdict counts for less
         mark=c*(.2 if len(nz(say))<3 else 1)+.4*far[0]+.6*far[1]

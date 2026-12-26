@@ -15,15 +15,21 @@ def write(a):
         subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-b:a','56k','-map_metadata','-1','-metadata','comment='+MARK.decode(),'-id3v2_version','3','-write_id3v1','0',d+'/a.mp3'],input=a.astype(np.float32).tobytes(),check=True);return open(d+'/a.mp3','rb').read()
 def level(a):
     k=SR//100;return np.sqrt((a[:len(a)//k*k].reshape(-1,k)**2).mean(1)+1e-12)
-def edges(a,floor=.04):
-    """first and last moment of the voice, passing over clicks shorter than 30 ms"""
-    o=level(a);o=o>o.max()*floor;i=0;runs=[]
+def edges(a,floor=.04,gap=.15):
+    """first and last moment of the voice. Starts from the loud parts and adds softer sounds only when they sit close by,
+    so breath and room noise further out, which some clips have for half a second, do not count as voice"""
+    o=level(a);top=o.max();o2=o>top*floor;i=0;runs=[]
     while i<len(o):
         j=i
-        while j<len(o) and o[j]==o[i]:j+=1
-        if o[i] and j-i>=3:runs.append((i,j))
+        while j<len(o) and o2[j]==o2[i]:j+=1
+        if o2[i] and j-i>=3:runs.append((i,j,o[i:j].max()>top*.2))
         i=j
-    return (runs[0][0]*.01,runs[-1][1]*.01) if runs else (0,len(a)/SR)
+    core=[k for k,r in enumerate(runs) if r[2]]
+    if not core:return 0,len(a)/SR
+    x,y=core[0],core[-1]
+    while x and (runs[x][0]-runs[x-1][1])*.01<gap and runs[core[0]][0]-runs[x-1][0]<25:x-=1
+    while y<len(runs)-1 and (runs[y+1][0]-runs[y][1])*.01<gap:y+=1
+    return runs[x][0]*.01,runs[y][1]*.01
 def height(a):
     f=parselmouth.Sound(a,SR).to_pitch_ac(pitch_floor=90,pitch_ceiling=450).selected_array['frequency'];f=f[f>0]
     return float(np.median(f)) if len(f)>4 else 0.
@@ -31,17 +37,19 @@ def loud(a):
     e=level(a);e=e[e>e.max()*.1];return 20*math.log10(np.sqrt((e**2).mean()))
 def look(a,t):
     s,e=edges(a);f=height(a);return s,e,(e-s)/pace.seconds(t),f/pace.PITCH if f else 1.
+def near(x,ok,left):
+    d=math.log(x);return 1 if abs(d)<=ok else math.exp(math.copysign(left,d)-d)
 def even(job):
     k,b,t=job
     if MARK in b or MARK.decode().encode('utf-16-le') in b:return k,None
     a=read(b);s,e,slow,high=look(a,t)
     # Bangla words often begin and end very softly, so look a little past the clear part of the voice
-    s0,e0=edges(a,.008);s,e=max(s0,s-.1,0),min(e0,e+.25);a=a[max(0,int((s-HEAD)*SR)):int((e+TAIL)*SR)]
+    s0,e0=edges(a,.008);s,e=max(s0,s-.06,0),min(max(e0,e),e+.25);a=a[max(0,int((s-HEAD)*SR)):int((e+TAIL)*SR)]
     # differences too small to hear are left alone, since every change costs a little clearness
-    beat=min(1.45,max(.7,1/slow)) if abs(math.log(slow))>.08 else 1
-    tone=min(1.13,max(.88,1/high)) if abs(math.log(high))>.04 else 1
-    if beat!=1 or tone!=1:   # atempo keeps the consonants clearer than rubberband does, so rubberband only moves pitch
-        r=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',','.join([f'atempo={1/beat}']*(beat!=1)+[f'rubberband=pitch={tone}:formant=preserved:pitchq=quality']*(tone!=1)),'-f','f32le','-'],input=a.astype(np.float32).tobytes(),capture_output=True,check=True)
+    # and larger ones are brought only to the edge of what still sounds the same
+    beat=min(1.4,max(.72,near(slow,.12,.05)));tone=min(1.14,max(.87,near(high,.09,.05)))
+    if beat!=1 or tone!=1:   # playing faster or slower moves the pitch with the least harm to the words; atempo then sets the length
+        r=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'asetrate={SR*tone:.0f},aresample={SR},atempo={1/(beat*tone)}','-f','f32le','-'],input=a.astype(np.float32).tobytes(),capture_output=True,check=True)
         a=np.frombuffer(r.stdout,np.float32).astype(float)
     a=a*10**((LOUD-loud(a))/20);top=np.abs(a).max()
     if top>.85:a=np.where(np.abs(a)>.6,np.sign(a)*(.6+.32*np.tanh((np.abs(a)-.6)/.32)),a)   # round the peaks, never clip
