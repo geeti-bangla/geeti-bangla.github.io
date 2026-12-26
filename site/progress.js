@@ -42,7 +42,7 @@ Object.assign(ERR,{pw_wrong:['পাসওয়ার্ড ঠিক নয়
 const b64=b=>{let s='';for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s)},unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),SUB=globalThis.crypto?.subtle;
 const kek=async(pw,salt)=>SUB.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:310000},await SUB.importKey('raw',new TextEncoder().encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 const seal=async(k,d)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(await SUB.encrypt({name:'AES-GCM',iv},k,d))},open_=async(k,s)=>{const[a,b]=s.split('.');return SUB.decrypt({name:'AES-GCM',iv:unb(a)},k,unb(b))};
-const accts=()=>store.get('accounts',[]),active=()=>store.get('active',null),KEEP=/^shikhi-(accounts|cloud|ui|lang|speaker|voice|rate|theme|seen|cnt.*)$/;
+const accts=()=>store.get('accounts',[]),active=()=>store.get('active',null),KEEP=/^shikhi-(accounts|cloud|adda|addaask|ui|lang|speaker|voice|rate|theme|seen|cnt.*)$/;
 const snap=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('shikhi-')&&!KEEP.test(k)&&k!=='shikhi-active'||k==='geeti-kb')o[k]=localStorage.getItem(k)}return o};
 const wipe=()=>{for(const k of Object.keys(snap()))localStorage.removeItem(k);localStorage.removeItem('shikhi-active');heard=new Set();GKB.forget()};
 async function makeAccount(p,pw){if(!SUB)throw Error('pw_none');if(pw.length<8)throw Error('bad_password');const salt=crypto.getRandomValues(new Uint8Array(16)),raw=crypto.getRandomValues(new Uint8Array(32)),id=Date.now().toString(36);
