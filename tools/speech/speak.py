@@ -54,12 +54,13 @@ jobs=([(v,i) for i in again for v in VS] if again is not None else [(v,i) for i 
 RESUME=os.environ.get('RESUME','')=='1'
 for n,(v,i) in enumerate(jobs):
     if RESUME and os.path.exists(f'clips/{v}-{i}.mp3') and os.path.getsize(f'clips/{v}-{i}.mp3')>900:continue
-    t=L[i];say=pace.spoken(t);want=pace.seconds(t);text=say if re.search('[।?!]$',say) else say+'।';best=None
+    t=L[i];say=pace.spoken(t);want=pace.seconds(t);text=say if re.search('[।?!]$',say) else say+'।';best=None;room=.58 if ' ' in t else 0
     for a in range(TAKES):
         if time.time()>end and best is not None:break
         # before a whole sentence the voice takes a breath of about .58 s; leave room for it, it is trimmed later
-        torch.manual_seed(1000*a+i);w=np.asarray(m.generate(text=text,language='bn',voice_clone_prompt=P[v],num_step=STEPS,duration=want+.1+(.58 if ' ' in t else 0))[0]).squeeze()
-        c,h=cer(say,w);d,f=shape(w);far=abs(math.log(d/want)),abs(math.log(f/pace.PITCH)) if f else .3
+        # (when a word came out rushed or dragged, the next take is given that much more or less room)
+        torch.manual_seed(1000*a+i);w=np.asarray(m.generate(text=text,language='bn',voice_clone_prompt=P[v],num_step=STEPS,duration=max(.5,want+.1+room))[0]).squeeze()
+        c,h=cer(say,w);d,f=shape(w);room=min(1.2,max(-.2,room+want-d));far=abs(math.log(d/want)),abs(math.log(f/pace.PITCH)) if f else .3
         # one letter gives the recogniser too little to go on, so its verdict counts for less
         mark=c*(.2 if len(nz(say))<3 else 1)+.4*far[0]+.6*far[1]
         if best is None or mark<best[0]:best=(mark,c,h,w,d,f)
