@@ -1,5 +1,5 @@
 // ---------- voices: words by native speakers, sentences in one natural voice ----------
-const SPEAKERS={bd:['শব্দ: বাংলাদেশের মানুষ','Words: people from Bangladesh'],wb:['শব্দ: পশ্চিমবঙ্গের মানুষ','Words: people from West Bengal']},READERS={l:['বাক্য: লাবণ্য','Sentences: Labonno'],w:['বাক্য: নারী কণ্ঠ','Sentences: a second woman'],m:['বাক্য: পুরুষ কণ্ঠ','Sentences: a man']};
+const SPEAKERS={bd:['শব্দ: বাংলাদেশের মানুষ','Words: people from Bangladesh'],wb:['শব্দ: পশ্চিমবঙ্গের মানুষ','Words: people from West Bengal']},READERS={l:['বাক্য: গীতির কণ্ঠ','Sentences: Geeti’s voice'],w:['বাক্য: নারী কণ্ঠ','Sentences: a second woman'],m:['বাক্য: পুরুষ কণ্ঠ','Sentences: a man']};
 const WHO={H:['তাহমিদ, বাংলাদেশ','Tahmid, Bangladesh'],Y:['ইয়াহিয়া, বাংলাদেশ','Yahya, Bangladesh'],P:['সিমুম সাইফুল্লাহ প্রিয়','Symoum Syfullah Priyo'],K:['শাকিল হোসেন','Shakil Hosen'],G:['গল্পদত্ত','Galpadattya'],A:['ঐশিক রেহমান','Aishik Rehman'],T:['টিটো দত্ত, কলকাতা','Titodutta, Kolkata'],S:['সুমিতা রায় দত্ত','Sumita Roy Dutta']};
 const nfc=t=>t.normalize('NFC');
 window.CLIPS={};const clipWait={};
@@ -12,7 +12,7 @@ const humans=t=>{const s=HUMAN[nfc(t)]||'',r=[];for(let i=0;i<s.length;i+=3)r.pu
 function humanUrl(t,[k,f]){const n=`LL-Q9610_(ben)-${SPK[k]}-${nfc(t)}.wav`.replace(/ /g,'_'),e=encodeURIComponent(n);
   return window.HAVE&&HAVE[k+f+nfc(t)]?'human/'+HAVE[k+f+nfc(t)]:`https://upload.wikimedia.org/wikipedia/commons/transcoded/${f[0]}/${f}/${e}/${e}.mp3`}
 const myVoice=()=>SPEAKERS[store.get('speaker','bd')]?store.get('speaker','bd'):'bd';
-// Labonno reads everything she has. Words she has not read fall to the native speakers,
+// Geeti's own voice (l) reads everything it has. Words it has not read fall to the native speakers,
 // women first, so one voice carries as far as it can.
 const FEM='S';
 function voicesFor(t){const v=myVoice(),h=humans(t),west=h.filter(x=>x[0]==='T'),bd=h.filter(x=>x[0]!=='T'),out=[];
