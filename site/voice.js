@@ -1,5 +1,5 @@
 // ---------- voices: everything in one voice, native speakers only for words she has not read ----------
-const READERS={l:['কণ্ঠ: লাবণ্য','Voice: Labonno'],w:['কণ্ঠ: আরেক নারী','Voice: a second woman'],m:['কণ্ঠ: পুরুষ','Voice: a man']};
+const READERS={l:['কণ্ঠ: গীতি','Voice: Geeti'],w:['কণ্ঠ: আরেক নারী','Voice: a second woman'],m:['কণ্ঠ: পুরুষ','Voice: a man']};
 const WHO={H:['তাহমিদ, বাংলাদেশ','Tahmid, Bangladesh'],Y:['ইয়াহিয়া, বাংলাদেশ','Yahya, Bangladesh'],P:['সিমুম সাইফুল্লাহ প্রিয়','Symoum Syfullah Priyo'],K:['শাকিল হোসেন','Shakil Hosen'],G:['গল্পদত্ত','Galpadattya'],A:['ঐশিক রেহমান','Aishik Rehman'],T:['টিটো দত্ত, কলকাতা','Titodutta, Kolkata'],S:['সুমিতা রায় দত্ত','Sumita Roy Dutta']};
 const nfc=t=>t.normalize('NFC');
 window.CLIPS={};const clipWait={};
@@ -18,7 +18,7 @@ new MutationObserver(()=>{clearTimeout(warmT);warmT=setTimeout(warm,80)}).observ
 const humans=t=>{const s=HUMAN[nfc(t)]||'',r=[];for(let i=0;i<s.length;i+=3)r.push([s[i],s.slice(i+1,i+3)]);return r};
 function humanUrl(t,[k,f]){const n=`LL-Q9610_(ben)-${SPK[k]}-${nfc(t)}.wav`.replace(/ /g,'_'),e=encodeURIComponent(n);
   return window.HAVE&&HAVE[k+f+nfc(t)]?'human/'+HAVE[k+f+nfc(t)]:`https://upload.wikimedia.org/wikipedia/commons/transcoded/${f[0]}/${f}/${e}/${e}.mp3`}
-// Labonno reads everything in the lessons. Any other word falls to the native speakers, women first,
+// Geeti's own voice (l) reads everything in the lessons. Any other word falls to the native speakers, women first,
 // Bangladesh before West Bengal.
 const FEM='S',people=t=>{const l=humans(t),k=x=>x[0]===FEM?0:x[0]==='T'?2:1;return l.sort((a,b)=>k(a)-k(b))};
 const voicesFor=t=>[...(t in LINES?[()=>clip(myLine(),t)]:[]),...people(t).slice(0,2).map(x=>async()=>humanUrl(t,x))];
