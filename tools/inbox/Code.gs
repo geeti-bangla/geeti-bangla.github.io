@@ -41,6 +41,7 @@ function doPost(e) {
 }
 
 function take(d) {
+  if (d && String(d.a).indexOf('f.') === 0) return typeof forum === 'function' ? forum(d) : { error: 'bad_request' };
   if (d && Object.prototype.hasOwnProperty.call(ACTS, d.a)) return account(d);
   if (!d || KINDS.indexOf(d.kind) < 0) return { error: 'bad_request' };
   if (d.adult !== true) return { error: 'must_agree' };
@@ -74,7 +75,7 @@ function take(d) {
 function doGet(e) {
   try {
     const q = (e && e.parameter) || {};
-    if (!q.a) return reply({ geeti: 2 }); // 2: accounts can be kept here
+    if (!q.a) return reply({ geeti: typeof forum === 'function' ? 3 : 2 }); // 2: accounts can be kept here, 3: and আড্ডা (Forum.gs) is here too
     const ok = rows().filter(r => r[COL.state] === YES);
     if (q.a === 'list') return reply({
       total: ok.length,
@@ -220,6 +221,7 @@ const ACTS = {
     const s = accountSheet(), r = enter(s, key, pass);
     if (r.error) return r;
     s.getRange(r.row, ACC.pass + 1, 1, 2).setValues([['p' + hash(d.id + ':' + d.auth2), 'w' + d.wrap]]);
+    CacheService.getScriptCache().remove('fin' + key);
     return { ok: true };
   },
   del: (d, key, pass) => {
@@ -227,6 +229,8 @@ const ACTS = {
     if (r.error) return r;
     DriveApp.getFileById(String(r.v[ACC.file]).slice(1)).setTrashed(true);
     s.deleteRow(r.row);
+    CacheService.getScriptCache().remove('fin' + key);
+    if (typeof forumGone === 'function') forumGone(key);
     return { ok: true };
   }
 };
