@@ -36,7 +36,7 @@ function kFind(){kidHead('শুনে খুঁজে বের করো','Lis
   const all=kwords(),box=h('div');main.append(box);let right=0,n=0;
   const ask=()=>{const four=shuffle(all).slice(0,4),k=four[Math.random()*4|0];n++;
     box.replaceChildren(h('div',{class:'ktools'},h('button',{class:'kbtn big',onclick:()=>KSAY(k)},T('আবার শোনো','Hear it again')),h('span',{class:'kstar'},ico('star'),h('b',{},num(kstars())))),
-      h('div',{class:'kgrid'},...four.map(x=>{const b=bigObj(x);b.onclick=e=>{if(x===k){e.currentTarget.classList.add('yes');right++;kstar(2);setTimeout(ask,1100)}else{e.currentTarget.classList.add('no');KSAY(x,e.currentTarget);setTimeout(()=>e.currentTarget.classList.remove('no'),600)}};return b})));
+      h('div',{class:'kgrid'},...four.map(x=>{const b=bigObj(x);b.onclick=e=>{if(x===k){e.currentTarget.classList.add('yes');right++;kstar(2);setTimeout(ask,1100)}else{e.currentTarget.classList.add('no');KSAY(x,e.currentTarget);const b_=e.currentTarget;setTimeout(()=>b_.classList.remove('no'),600)}};return b})));
     setTimeout(()=>KSAY(k),250)};ask()}
 
 // 4. rhymes and stories read by people
@@ -53,7 +53,7 @@ function kCount(){kidHead('গুনে দেখো','Let us count','কয়�
     for(let i=0;i<n;i++){const s=h('span');s.innerHTML=objSvg(k);row.append(s)}
     const opts=shuffle([...new Set([n,...shuffle([1,2,3,4,5,6,7,8,9].filter(x=>x!==n)).slice(0,2)])]);
     box.replaceChildren(h('div',{class:'ktools'},h('button',{class:'kbtn',onclick:()=>KSAY(k)},k),h('span',{class:'kstar'},ico('star'),h('b',{},num(kstars())))),row,
-      h('div',{class:'kgrid wide'},...opts.map(x=>h('button',{class:'knum',onclick:e=>{if(x===n){e.currentTarget.classList.add('yes');KSAY(digits[x][1]);kstar(2);setTimeout(ask,1200)}else{e.currentTarget.classList.add('no');setTimeout(()=>e.currentTarget.classList.remove('no'),600)}}},h('b',{},digits[x][0]),small(digits[x][1])))))};ask()}
+      h('div',{class:'kgrid wide'},...opts.map(x=>h('button',{class:'knum',onclick:e=>{if(x===n){e.currentTarget.classList.add('yes');KSAY(digits[x][1]);kstar(2);setTimeout(ask,1200)}else{e.currentTarget.classList.add('no');const b_=e.currentTarget;setTimeout(()=>b_.classList.remove('no'),600)}}},h('b',{},digits[x][0]),small(digits[x][1])))))};ask()}
 
 // 6. the scene, for children
 function kScene(){kidHead('ছবির ভেতরে','Inside the picture','আঙুল দিয়ে টেনে পুরো ছবিটা দেখো। যা দেখবে, তাতেই চাপো।','Drag to see it all. Tap anything you see.');sceneBox(main)}
@@ -76,6 +76,9 @@ function kParents(){kidHead('বাবা-মায়ের জন্য','For 
 function kHome(){main.replaceChildren();document.body.dataset.page='kids';
   main.append(h('section',{class:'khero'},h('div',{class:'kart'},...['দোয়েল','ঘুড়ি','হাতি','শাপলা'].map(k=>bigObj(k))),h('div',{},h('h1',{},T('ছোটদের গীতি','গীতি for children')),h('p',{},T('অক্ষর, ছবি, ছড়া আর খেলা। পড়তে না জানলেও চলবে — সব কিছু কথা বলে।','Letters, pictures, rhymes and games. You do not need to read yet: everything speaks.')),h('span',{class:'kstar'},ico('star'),h('b',{},num(kstars())),T('তারা','stars')))));
   const go=(id,bn,en,ob,c)=>{const a=h('a',{class:'kway',href:'#kids-'+id,style:'--c:'+c});a.innerHTML=objSvg(ob);a.append(h('b',{},T(bn,en)));return a};
-  main.append(h('div',{class:'kways'},go('alpha','বর্ণ','Letters','বই','#d3152f'),go('find','শুনে খুঁজি','Listen and find','দোয়েল','#1f5fa8'),go('colour','রং করো','Colour','পাখা','#e2487f'),go('count','গুনে দেখো','Count','আম','#00614a'),go('scene','ছবির দেশ','Picture world','নৌকা','#ee7623'),go('rhyme','ছড়া ও গল্প','Rhymes','প্যাঁচা','#5b3a8c'),go('song','গান','Songs','একতারা','#b9562f'),go('tour','কীভাবে চলে','How it works','প্রদীপ','#1b2a33'),go('parents','বাবা-মায়ের জন্য','For parents','চিঠি','#7a3419')));
+  const part=(bn,en,...l)=>main.append(h('h2',{},T(bn,en)),h('div',{class:'kways'},...l));
+  part('শিখি','Learn',go('alpha','বর্ণ','Letters','বই','#d3152f'),go('kar','কার-চিহ্ন','Vowel signs','চিঠি','#5b3a8c'),go('write','আঙুলে লেখো','Write','কলম','#1f5fa8'),go('build','শব্দ গড়ো','Build a word','লাটিম','#ee7623'),go('know','জানার জগৎ','Things to know','প্যাঁচা','#00614a'),go('count','গুনে দেখো','Count','আম','#b9562f'),go('add','যোগ-বিয়োগ','Add and take away','রসগোল্লা','#e2487f'),go('shape','রং আর আকার','Colours and shapes','আলপনা','#174f8f'));
+  part('খেলি','Play',go('balloon','বেলুন ফাটাও','Balloons','ঘুড়ি','#1f5fa8'),go('riddle','ধাঁধা','Riddles','মুখোশ','#5b3a8c'),go('find','শুনে খুঁজি','Listen and find','দোয়েল','#00614a'),go('pairs','জোড়া মেলাও','Pairs','হাতি','#d3152f'),go('shadow','কার ছায়া?','Shadows','বাঘ','#1b2a33'),go('next','এরপর কী?','What comes next','ট্রাম','#ee7623'),go('odd','কোনটা আলাদা?','Which is different','ছাতা','#b9562f'),go('more','বেশি না কম?','More or fewer','কলস','#e2487f'),go('colour','রং করো','Colour','পাখা','#174f8f'));
+  part('শুনি আর দেখি','Listen and look',go('scene','ছবির দেশ','Picture world','নৌকা','#ee7623'),go('rhyme','ছড়া ও গল্প','Rhymes','শাপলা','#5b3a8c'),go('song','গান','Songs','একতারা','#b9562f'),go('tour','কীভাবে চলে','How it works','প্রদীপ','#1b2a33'),go('parents','বাবা-মায়ের জন্য','For parents','চিঠি','#7a3419'));
   main.append(h('p',{class:'fine'},T('বড়দের জন্য পুরো গীতি রয়ে গেছে — উপরের “বড়দের গীতি” চাপুন।','The whole of গীতি is still there for grown-ups: tap “Grown-ups” above.')))}
 TABS.kids=[T('ছোটদের','Children'),[sub('home',T('শুরু','Start'),kHome),sub('alpha',T('বর্ণ','Letters'),kAlpha),sub('find',T('শুনে খুঁজি','Listen and find'),kFind),sub('colour',T('রং করো','Colour'),kColour),sub('count',T('গুনে দেখো','Count'),kCount),sub('scene',T('ছবির দেশ','Picture world'),kScene),sub('rhyme',T('ছড়া ও গল্প','Rhymes and stories'),kRhyme),sub('song',T('গান','Songs'),kSong),sub('tour',T('কীভাবে চলে','How it works'),()=>tourPage(1)),sub('parents',T('বাবা-মায়ের জন্য','For parents'),kParents)]];
