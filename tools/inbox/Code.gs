@@ -73,7 +73,9 @@ function take(d) {
 // Only approved rows can be read from outside, and never the file id or its Drive address.
 function doGet(e) {
   try {
-    const q = (e && e.parameter) || {}, ok = rows().filter(r => r[COL.state] === YES);
+    const q = (e && e.parameter) || {};
+    if (!q.a) return reply({ geeti: 2 }); // 2: accounts can be kept here
+    const ok = rows().filter(r => r[COL.state] === YES);
     if (q.a === 'list') return reply({
       total: ok.length,
       items: ok.slice(-100).reverse().map(r => ({
@@ -87,7 +89,7 @@ function doGet(e) {
       const b = DriveApp.getFileById(r[COL.file]).getBlob();
       return reply({ type: b.getContentType(), audio: Utilities.base64Encode(b.getBytes()) });
     }
-    return reply({ geeti: 2 });
+    return reply({ error: 'bad_request' });
   } catch (x) { console.error(x); return reply({ error: 'server_error' }); }
 }
 

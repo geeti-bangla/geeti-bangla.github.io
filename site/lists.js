@@ -47,12 +47,12 @@ let listQueue=null;
 // ---- the page
 let openList='';
 const favList=()=>({id:'fav',k:'song',n:T('পছন্দের গান','Songs you starred'),i:store.get('songfav',[]).map(id=>({t:'song',id,n:'',s:''})),fixed:1});
-function saveLine(){const p=h('p',{class:'saved','aria-live':'polite'});const draw=()=>{const s=window.saveState?.()||(me?'ok':anyMe()?'here':'none');
+function saveLine(){const p=h('p',{class:'saved','aria-live':'polite'});const draw=()=>{let s=saveState();if((s==='here'||s==='none')&&!ACCOUNTS()&&!server)s='alone';
     p.dataset.s=s;p.replaceChildren(...{ok:[T('আপনার অ্যাকাউন্টে জমা আছে।','Saved in your account.')],wait:[T('আপনার অ্যাকাউন্টে জমা হচ্ছে…','Saving to your account…')],off:[T('এই যন্ত্রে আছে। ইন্টারনেট পেলে আপনার অ্যাকাউন্টে জমা হবে।','Kept on this device. It will be saved to your account when the internet is back.')],
       relog:[T('পাসওয়ার্ড বদলেছে। ','The password has changed. '),h('a',{href:'#me-profile'},T('আবার লগইন করুন','Log in again'))],taken:[T('আপনার আইডিটি আগেই কেউ নিয়েছেন। ','Someone already has your ID. '),h('a',{href:'#me-profile'},T('আরেকটি আইডি বাছুন','Choose another ID'))],
-      here:[T('শুধু এই যন্ত্রে আছে। ','Kept on this device only. '),h('a',{href:'#me-profile'},T('আইডি বাছুন, তাহলে সব ফোনে পাবেন','Choose an ID to have it on every device'))],none:[T('শুধু এই যন্ত্রে আছে। ','Kept on this device only. '),h('a',{href:'#me-profile'},T('অ্যাকাউন্ট খুলুন, তাহলে নিজের আইডিতে জমা থাকবে','Create an account to keep it in your own ID'))]}[s])};
+      alone:[T('এই যন্ত্রে জমা আছে।','Kept on this device.')],here:[T('শুধু এই যন্ত্রে আছে। ','Kept on this device only. '),h('a',{href:'#me-profile'},T('আইডি বাছুন, তাহলে সব ফোনে পাবেন','Choose an ID to have it on every device'))],none:[T('শুধু এই যন্ত্রে আছে। ','Kept on this device only. '),h('a',{href:'#me-profile'},T('অ্যাকাউন্ট খুলুন, তাহলে নিজের আইডিতে জমা থাকবে','Create an account to keep it in your own ID'))]}[s])};
   draw();saveLine.draw=()=>p.isConnected&&draw();return p}
-function listsPage(){const l=openList==='fav'?favList():listOf(openList);if(l)return listPage(l);openList='';
+function listsPage(){cloudReady();const l=openList==='fav'?favList():listOf(openList);if(l)return listPage(l);openList='';
   title(T('আমার তালিকা','My lists'),T('গান, বই আর যা খুশি, আলাদা আলাদা তালিকায় রাখুন।','Songs, books and anything you like, each in its own list.'));main.append(saveLine());
   let k=store.get('listkind','song');const pick=h('div',{class:'chips',role:'group','aria-label':T('কীসের তালিকা','What kind of list')}),n=h('input',{type:'text',maxlength:60,required:'','aria-label':T('তালিকার নাম','Name of the list')});
   const draw=()=>{pick.replaceChildren(...Object.entries(LKIND).map(([id,x])=>h('button',{type:'button',class:'chip','aria-pressed':String(id===k),onclick:()=>{k=id;store.set('listkind',k);draw()}},T(x[0],x[1]))));n.placeholder=T('নাম, যেমন ','A name, such as ')+T(LKIND[k][3],LKIND[k][4])};draw();
