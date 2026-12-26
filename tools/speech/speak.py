@@ -68,4 +68,4 @@ for n,(v,i) in enumerate(jobs):
     _,c,h,w,d,f=best;p=f'clips/{v}-{i}';sf.write(p+'.wav',w,24000)
     subprocess.run(['ffmpeg','-y','-v','error','-i',p+'.wav','-ar','24000','-ac','1','-b:a','128k','-map_metadata','-1',p+'.mp3'],check=True);os.remove(p+'.wav')
     out[f'{v}-{i}']=[round(c,3),a+1,h];print(n,len(jobs),v,i,round(c,2),a+1,f'{d:.2f}s of {want:.2f}s, {f:.0f} Hz',t[:40],'|',h[:40],flush=True)
-json.dump(out,open(f'clips/score-{VS}{SH}.json','w'),ensure_ascii=False)
+    json.dump(out,open(f'clips/score-{VS}{SH}.json','w'),ensure_ascii=False)
