@@ -65,7 +65,7 @@ function kSong(){kidHead('গান','Songs','জাতীয় সংগীত
 
 function kParents(){kidHead('বাবা-মায়ের জন্য','For parents','এই পাতাটা বড়দের জন্য।','This page is for grown-ups.');
   const L=[['বিজ্ঞাপন নেই, লগইন নেই','No ads, no sign-in','শিশুকে ফোন দিলে কোনো বিজ্ঞাপন, কোনো বাইরের লিংক বা কোনো চ্যাট সামনে আসবে না। নাম-ঠিকানাও চাওয়া হয় না।','Hand a child the phone and no advertisement, outside link or chat appears. Nothing asks for a name or an address.'],
-  ['শব্দগুলো মানুষের কণ্ঠে','Real voices','প্রতিটি শব্দ সত্যিকারের মানুষের গলায় রেকর্ড করা, যন্ত্রের নয়। শিশু শুরু থেকেই আসল উচ্চারণ শোনে।','Every word is a recording of a real person, not a machine, so a child hears true pronunciation from the first day.'],
+  ['সব কথা এক কণ্ঠে','One clear voice','অক্ষর, শব্দ আর বাক্য শোনা যায় একই কণ্ঠে, একই ধীর গতিতে। কণ্ঠটি কম্পিউটারে তৈরি।','Letters, words and sentences are heard in one voice at one steady pace. The voice is made by computer.'],
   ['ইন্টারনেট ছাড়াও চলে','Works without internet','একবার খুললে অ্যাপটি ফোনে থেকে যায়; গাড়িতে বা গ্রামে নেট না থাকলেও অক্ষর, রং আর খেলা চলে।','Once opened it stays on the phone: letters, colouring and games keep working in the car or in a village with no signal.'],
   ['পড়তে না জানলেও চলে','No reading needed','সব কিছুতে চাপলেই কথা বলে, তাই তিন-চার বছরের শিশুও একা ঘুরতে পারে।','Everything speaks when tapped, so a child of three or four can wander through it alone.'],
   ['দিনে পনেরো মিনিট','Fifteen minutes a day','একটি অক্ষর, একটি রঙের ছবি, একটি ছড়া — এটুকুই যথেষ্ট। তারা জমে, কিন্তু কোনো তাড়া নেই।','One letter, one picture to colour, one rhyme. Stars add up, but nothing hurries the child.'],

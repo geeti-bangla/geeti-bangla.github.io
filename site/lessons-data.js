@@ -411,13 +411,13 @@ const LESSONS=[
 # নদীর দেশ | Land of rivers | গঙ্গা বাংলাদেশে এসে নাম নেয় পদ্মা, ব্রহ্মপুত্রের মূল ধারার নাম যমুনা। | In Bangladesh the Ganges takes the name Padma, and the main flow of the Brahmaputra is the Jamuna.
 বাংলাদেশ নদীর দেশ। | Bangladesh is a land of rivers.
 পদ্মা, মেঘনা, যমুনা বড় তিন নদী। | The Padma, Meghna and Jamuna are the three great rivers.
-সব নদী শেষে বঙ্গোপসাগরে মেশে। | In the end the rivers meet the Bay of Bengal.
+বড় নদীগুলো শেষে বঙ্গোপসাগরে মেশে। | In the end the great rivers meet the Bay of Bengal.
 ঢাকা বুড়িগঙ্গা নদীর তীরে। | Dhaka stands on the Buriganga river.
 চট্টগ্রাম কর্ণফুলী নদীর তীরে। | Chattogram stands on the Karnaphuli river.
 নদীর পলিতে জমি উর্বর হয়। | River silt makes the land fertile.
 ? ঢাকা কোন নদীর তীরে? | Which river is Dhaka on? | বুড়িগঙ্গা;কর্ণফুলী;সুরমা | Buriganga;Karnaphuli;Surma
 ? গঙ্গা বাংলাদেশে কী নামে পরিচিত? | What is the Ganges called in Bangladesh? | পদ্মা;যমুনা;মেঘনা | Padma;Jamuna;Meghna
-? নদীগুলো কোথায় গিয়ে মেশে? | Where do the rivers end? | বঙ্গোপসাগরে;আরব সাগরে;লোহিত সাগরে | in the Bay of Bengal;in the Arabian Sea;in the Red Sea
+? বড় নদীগুলো কোথায় গিয়ে মেশে? | Where do the great rivers end? | বঙ্গোপসাগরে;আরব সাগরে;লোহিত সাগরে | in the Bay of Bengal;in the Arabian Sea;in the Red Sea
 # ছয় ঋতু | Six seasons | দুই মাসে এক ঋতু। বারো মাসে ছয়টি। | Two months make a season, and twelve months make six.
 বৈশাখ আর জ্যৈষ্ঠ মিলে গ্রীষ্ম। | Boishakh and Joishtho make summer.
 আষাঢ় আর শ্রাবণ মিলে বর্ষা। | Asharh and Srabon make the rains.
@@ -452,11 +452,11 @@ const LESSONS=[
 সুন্দরবন পৃথিবীর সবচেয়ে বড় ম্যানগ্রোভ বন। | The Sundarbans is the largest mangrove forest in the world.
 সেখানে রয়্যাল বেঙ্গল টাইগার থাকে। | The Royal Bengal tiger lives there.
 কক্সবাজারে লম্বা বালুর সৈকত। | Cox's Bazar has a long sandy beach.
-সেন্ট মার্টিন প্রবাল দ্বীপ। | Saint Martin's is a coral island.
+সেন্ট মার্টিন দ্বীপের চারপাশে প্রবাল আছে। | There are corals around Saint Martin's island.
 সিলেটে চায়ের বাগান। | There are tea gardens in Sylhet.
 রাঙামাটিতে পাহাড় আর হ্রদ। | Rangamati has hills and a lake.
 ? সুন্দরবন কী ধরনের বন? | What kind of forest is the Sundarbans? | ম্যানগ্রোভ বন;পাইন বন;বাঁশ বন | mangrove;pine;bamboo
-? কোনটি প্রবাল দ্বীপ? | Which is a coral island? | সেন্ট মার্টিন;ভোলা;হাতিয়া | Saint Martin's;Bhola;Hatiya
+? কোন দ্বীপের চারপাশে প্রবাল আছে? | Which island has corals around it? | সেন্ট মার্টিন;ভোলা;হাতিয়া | Saint Martin's;Bhola;Hatiya
 ? চা-বাগানের জন্য কোন এলাকা বিখ্যাত? | Which area is famous for tea gardens? | সিলেট;বরিশাল;যশোর | Sylhet;Barishal;Jashore
 # উৎসব আর শিল্প | Festivals and crafts | জামদানি, শীতলপাটি, বাউল গান আর রিকশাচিত্র ইউনেস্কোর ঐতিহ্যের তালিকায় আছে। | Jamdani, shital pati, Baul songs and rickshaw painting are on UNESCO's heritage list.
 পহেলা বৈশাখে নতুন বছর শুরু। | The new year begins on the first of Boishakh.
@@ -611,10 +611,10 @@ const LESSONS=[
 চলন্ত বাসে উঠি না। | I do not board a moving bus.
 ? লাল বাতিতে গাড়ি কী করে? | What do cars do at a red light? | থামে;চলে;উড়ে যায় | stop;go;fly away
 ? রাস্তা কোথা দিয়ে পার হব? | Where should you cross? | জেব্রা ক্রসিং দিয়ে;গাড়ির মাঝখান দিয়ে;চোখ বন্ধ করে | at the zebra crossing;between the cars;with eyes closed
-# ঝড়, বন্যা, আগুন | Storm, flood and fire | বাংলাদেশে জরুরি দরকারে ফোন করুন ৯৯৯ নম্বরে। | In Bangladesh, call 999 in an emergency.
+# ঝড়, বন্যা, আগুন | Storm, flood and fire | বাংলাদেশে জরুরি দরকারে ফোন করুন ৯৯৯ নম্বরে। বন্যার নোংরা পানি খাবেন না: ফোটালে জীবাণু মরে, রাসায়নিক যায় না। | In Bangladesh, call 999 in an emergency. Do not drink flood water itself: boiling kills germs but does not remove chemicals.
 বাজ পড়লে গাছের নিচে দাঁড়াব না। | I will not stand under a tree when there is lightning.
 ঝড়ের সংকেত পেলে আশ্রয়কেন্দ্রে যাব। | On a storm warning I will go to the shelter.
-বন্যার পানি ফুটিয়ে খাব। | I will boil flood water before drinking.
+বন্যার সময় খাবার পানি ফুটিয়ে নেব। | In a flood I will boil my drinking water.
 আগুন লাগলে লিফটে উঠব না। | In a fire I will not use the lift.
 ভূমিকম্প হলে শক্ত টেবিলের নিচে যাব। | In an earthquake I will get under a sturdy table.
 ? বাজ পড়ার সময় কোথায় থাকা ভালো? | Where is it best to be during lightning? | ঘরের ভেতরে;গাছের নিচে;খোলা মাঠে | indoors;under a tree;in an open field
