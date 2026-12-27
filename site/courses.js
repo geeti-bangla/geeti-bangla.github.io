@@ -1,0 +1,37 @@
+// ---------- courses: short lessons to hear, each closed by a small test. The words are in lessons-data.js ----------
+// a line already spoken may be stored with its letters composed another way; use the stored spelling so its sound is found
+const LINEKEY=new Map(Object.keys(LINES).map(k=>[nfc(k),k])),asSaid=s=>LINEKEY.get(nfc(s))||s;
+const COURSES=LESSONS.map(([id,ob,b,e,db,de,c,t])=>({id,ob,b,e,db,de,c,les:lessonsOf(t).map(l=>({...l,lines:l.lines.map(([x,y])=>[asSaid(x),y])}))}));
+const cdone=()=>store.get('cdone',{}),cgot=c=>c.les.filter((_,i)=>cdone()[c.id+i]).length;
+const langGloss=()=>ui==='en'||store.get('gloss',0);
+const courseCard=c=>{const a=h('a',{class:'crs',href:'#learn-courses-'+c.id,style:'--c:'+c.c}),n=cgot(c);a.innerHTML=objSvg(c.ob);a.append(h('div',{},h('b',{},T(c.b,c.e)),h('p',{},T(c.db,c.de)),h('progress',{max:c.les.length,value:n}),small(T(`${num(c.les.length)}টির মধ্যে ${num(n)}টি পাঠ শেষ`,`${n} of ${c.les.length} lessons done`))));return a};
+const courseShelf=()=>h('div',{class:'crss'},...COURSES.map(courseCard));
+const stripWords=s=>s.replace(/[।?!,;:“”‘’]/g,'').split(' ').filter(Boolean);
+// the test of a lesson: its own questions first, then ones made from its lines
+function lessonTest(c,l){const L=l.lines,own=l.qs.map(q=>{const o=q.o.map(x=>T(x[0],x[1]));return{ask:T(...q.q),answer:o[0],options:shuffle(o)}}),made=[],near=(r,k)=>shuffle(L.filter(x=>x!==r&&x[k]!==r[k])).slice(0,2);
+  for(const r of shuffle(L)){
+    if(l.num){const n=l.num+L.indexOf(r),bn_=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),o=[n,...shuffle([...Array(10)].map((_,i)=>l.num+i).filter(x=>x!==n)).slice(0,2)];
+      made.push(made.length%2?{ask:T('সংখ্যাটি কত? শুনে বলুন।','Which number do you hear?'),sound:r[0],answer:bn_(n),options:shuffle(o.map(bn_))}:{ask:T('সংখ্যাটির নাম কী?','What is this number called?'),big:bn_(n),answer:r[0],options:shuffle(o.map(x=>NUM100[x]).map(asSaid))});continue}
+    const w=stripWords(r[0]);
+    if(langGloss()&&made.length%3===1)made.push({ask:T('এর মানে কী?','What does it mean?'),big:r[0],sound:r[0],answer:r[1],options:shuffle([r[1],...near(r,1).map(x=>x[1])])});
+    else if(w.length>2&&made.length%3===2){const a=shuffle(w.filter(x=>w.filter(y=>y===x).length===1))[0],o=[...new Set(shuffle(L.filter(x=>x!==r)).flatMap(x=>stripWords(x[0])).filter(x=>!w.includes(x)))].slice(0,2);
+      made.push({ask:T('ফাঁকা ঘরে কোন শব্দ বসবে?','Which word fills the gap?')+(langGloss()?` (${r[1]})`:''),big:r[0].split(' ').map(x=>stripWords(x)[0]===a?x.replace(a,'____'):x).join(' '),answer:a,options:shuffle([a,...o])})}
+    else made.push({ask:T('কোনটি শুনলেন?','Which one did you hear?'),sound:r[0],answer:r[0],options:shuffle([r[0],...near(r,0).map(x=>x[0])])})}
+  return[...shuffle(own),...made].slice(0,own.length?Math.max(6,own.length+3):8)}
+// runs any list of questions {ask,big,sound,options,answer,why} and calls end(score,total)
+function runTest(box,qs,end){let i=0,score=0;const ask=()=>{if(!box.isConnected)return;if(i===qs.length)return end(score,qs.length);const q=qs[i];let done=false;const next=btn(i===qs.length-1?T('ফল দেখুন','See the result'):T('পরেরটি','Next'),()=>{i++;ask()}),said=h('p',{class:'why','aria-live':'polite'});next.hidden=true;
+    const cards=q.options.map(o=>h('button',{class:'card',onclick:e=>{if(done)return;done=true;const ok=o===q.answer;if(ok){score++;reward(10)}else e.currentTarget.classList.add('no');cards[q.options.indexOf(q.answer)].classList.add('ok');said.replaceChildren(h('b',{},ok?T('ঠিক!','Right!'):T('উত্তর: ','Answer: ')+q.answer),q.why?' '+q.why:'');next.hidden=false;next.focus({preventScroll:true})}},span('bn',o)));
+    box.replaceChildren(h('progress',{max:qs.length,value:i,'aria-label':T('এগিয়েছেন','Progress')}),small(`${num(i+1)}/${num(qs.length)}`),h('p',{class:'asked'},q.ask),q.el||'',q.big?h('span',{class:'big sent'},q.big):'',q.sound?btn(T('আবার শুনুন','Hear it again'),()=>say(q.sound),'alt'):'',h('div',{class:'opts'},...cards),said,next);if(q.sound)say(q.sound)};ask()}
+function lessonPage(c,n){const l=c.les[n],go=i=>'#learn-courses-'+c.id+(i==null?'':'-'+(i+1));title(T(...l.t),T(`${c.b}, পাঠ ${num(n+1)}/${num(c.les.length)}`,`${c.e}, lesson ${n+1} of ${c.les.length}`));
+  const box=h('div',{class:'lesson'}),study=()=>{const lines_=l.lines.map(([b,e])=>h('button',{class:'ln',onclick:x=>say(b,x.currentTarget)},l.num?h('span',{class:'digit'},T(num(+e),num(+e))):ico('volume-2'),h('span',{},h('b',{class:'bn'},b),langGloss()&&!l.num?small(e):null)));
+      box.replaceChildren(l.tip[0]?h('div',{class:'note'},T(...l.tip)):'',h('div',{class:'tools'},btn(T('সব শুনুন','Play all'),()=>playAll(l.lines.map(r=>r[0]))),btn(T('থামুন','Stop'),()=>{queue++;sayId++;player.pause()},'alt'),ui==='bn'&&!l.num?h('button',{class:'chip','aria-pressed':String(!!store.get('gloss',0)),onclick:()=>{store.set('gloss',store.get('gloss',0)?0:1);study()}},'ইংরেজি অর্থ'):''),h('div',{class:'lns'},...lines_),btn(T('এবার পরীক্ষা','Now the test'),test))},
+    test=()=>{queue++;runTest(box,lessonTest(c,l),(s,t)=>{const ok=s>=t*.8;if(ok){const d=cdone(),first=!d[c.id+n];d[c.id+n]=1;store.set('cdone',d);if(first)reward(20)}
+      box.replaceChildren(h('p',{class:'word'},`${num(s)}/${num(t)}`),h('p',{},ok?(cgot(c)===c.les.length?T('পুরো কোর্স শেষ! অসাধারণ।','You have finished the whole course. Wonderful.'):T('পাঠটি শেষ হলো।','Lesson done.')):T('আর একবার শুনে আবার চেষ্টা করুন। ৮০% হলে পাঠ শেষ ধরা হয়।','Listen once more and try again. A lesson counts as done at 80%.')),
+        ok&&c.les[n+1]?h('a',{class:'btn',href:go(n+1)},T('পরের পাঠ','Next lesson')):'',btn(T('আবার পরীক্ষা','Test again'),test,ok?'alt':''),btn(T('পাঠে ফিরুন','Back to the lesson'),study,'alt'),h('a',{class:'btn alt',href:go()},T('সব পাঠ','All lessons')))})};
+  main.append(h('p',{class:'crumb'},h('a',{href:go()},'← '+T(c.b,c.e))),h('div',{},(speed(),main.lastChild)),box);study()}
+function coursePage(c){title(T(c.b,c.e),T(c.db,c.de));const at=c.les.findIndex((_,i)=>!cdone()[c.id+i]);main.append(h('p',{class:'crumb'},h('a',{href:'#learn-courses'},'← '+T('সব কোর্স','All courses'))),h('ol',{class:'lsn',style:'--c:'+c.c},...c.les.map((l,i)=>h('li',{class:(cdone()[c.id+i]?'done':'')+(i===at?' at':'')},h('a',{href:`#learn-courses-${c.id}-${i+1}`},h('span',{class:'n'},cdone()[c.id+i]?'★':num(i+1)),h('b',{},T(...l.t)),small(l.num?T('দশটি সংখ্যা','Ten numbers'):l.lines.slice(0,3).map(r=>r[0]).join(' · ')))))))}
+function coursesPage(){const[,,id,n]=location.hash.slice(1).split('-'),c=COURSES.find(x=>x.id===id);if(c&&c.les[n-1])return lessonPage(c,n-1);if(c)return coursePage(c);
+  const t=COURSES.reduce((a,x)=>a+x.les.length,0);title(T('কোর্স','Courses'),T(`${num(COURSES.length)}টি কোর্স, ${num(t)}টি ছোট পাঠ। শুনুন, পড়ুন, তারপর ছোট পরীক্ষা। যেখান থেকে খুশি শুরু করুন।`,`${COURSES.length} courses, ${t} short lessons. Listen, read, then a small test. Start anywhere.`));main.append(courseShelf())}
+TABS.learn[1].splice(1,0,sub('courses',T('কোর্স','Courses'),coursesPage));
+{const p=TABS.learn[1][0],f=p.fn;p.fn=()=>{f();h2(T('আরও কোর্স','More courses'));main.append(courseShelf())}}
+BADGES.push(['crs1','প্রথম পাঠ','First lesson','একটি পাঠ শেষ করুন','Finish one lesson',()=>Object.keys(cdone()).length,1,20],['crs2','নিয়মিত ছাত্র','Steady student','পঁচিশটি পাঠ শেষ করুন','Finish 25 lessons',()=>Object.keys(cdone()).length,25,200],['crs3','পুরো কোর্স','A whole course','একটি কোর্স শেষ করুন','Finish one course',()=>COURSES.some(c=>cgot(c)===c.les.length)?1:0,1,150]);
