@@ -2,7 +2,7 @@
 
 বাংলা, প্রথম অক্ষর থেকে সাহিত্য পর্যন্ত। Free Bangla learning for beginners, heritage speakers and native speakers.
 
-- A 13-unit course, 29 practice games, a dictionary, 18 regional dialects
+- A 13-unit course, eleven more courses with 78 short lessons, 45 practice games, a children's corner with 20 activities, a dictionary, 18 regional dialects
 - About 200 classic books, a guide to them, and a sourced history of the Bangla book, Tagore's own voice, 38 stories read aloud
 - Harmonium and taal, a history of Bengal, a directory of 81 Bangla resources
 - Profiles, levels and rewards. Works offline once opened

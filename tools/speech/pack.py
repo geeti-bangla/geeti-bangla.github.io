@@ -2,6 +2,7 @@
 import json,base64,os,glob,sys
 L=json.load(open('tools/speech/lines.json'));D='site/voice';os.makedirs(D,exist_ok=True);S={}
 for f in glob.glob('clips/score-*.json'):S.update(json.load(open(f)))
+if not S:sys.exit('no new clips, nothing to pack')
 miss=[]
 import glob as _g,re as _re
 VS=sorted({_re.match(r'score-([a-z]+)\d+\.json',f.split('/')[-1]).group(1) for f in _g.glob('clips/score-*.json') if _re.match(r'score-([a-z]+)\d+\.json',f.split('/')[-1])} or {'w','m'})
