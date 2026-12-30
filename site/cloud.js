@@ -2,12 +2,7 @@
 // The password never leaves the device. From it come two things: a key that locks what is saved, and a pass that proves whose it is.
 // What is stored is already locked, so whoever holds the store cannot read it.
 Object.assign(ERR,{bad_id:['আইডিতে ৪ থেকে ৩০টি অক্ষর দিন। বাংলা বা ছোট হাতের ইংরেজি অক্ষর, সংখ্যা, বিন্দু ও ড্যাশ চলবে।','Use 4 to 30 characters for the ID: Bangla or English letters, numbers, dots and dashes.'],id_taken:['এই আইডিটি আগেই কেউ নিয়েছেন। আরেকটি বাছুন।','Someone already has this ID. Choose another.'],id_wrong:['আইডি বা পাসওয়ার্ড ঠিক নয়।','That ID or password is not right.'],too_full:['অ্যাকাউন্টে আর জায়গা নেই। কিছু তালিকা মুছুন।','Your account is full. Delete some lists.']});
-// IDs are offered only once the store says it can keep accounts (tools/inbox answers 2); until then an account lives on its device
-const ACCOUNTS=()=>!server&&!!DROP&&!!SUB&&!!store.get('cloud',0);
-let cloudAsk=0;
-function cloudReady(){if(cloudAsk||server||!DROP||!SUB||store.get('cloud',0))return;cloudAsk=1;
-  dropGet({}).then(d=>{if(!(d.geeti>=2))return;store.set('cloud',1);if(/^#me(-profile|-lists)?$/.test(location.hash)&&!main.contains(document.activeElement)&&!main.contains(tvFrame)&&!document.querySelector('dialog[open]')&&![...main.querySelectorAll('input')].some(i=>i.value!==i.defaultValue))route()}).catch(()=>{cloudAsk=0})}
-{const p=profilePage;profilePage=function(){cloudReady();return p()}}
+const ACCOUNTS=()=>!server&&!!DROP&&!!SUB;
 const cleanId=v=>{const s=String(v).normalize('NFKC').trim().toLowerCase();if(!/^[a-z0-9._\-\u0980-\u09ff]{4,30}$/.test(s))throw Error('bad_id');return s};
 const utf=s=>new TextEncoder().encode(s);
 async function passOf(id,pw){const salt=await SUB.digest('SHA-256',utf('geeti-account:'+id)),k=await SUB.importKey('raw',utf(pw.normalize('NFKC')),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await SUB.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:310000},k,512));
