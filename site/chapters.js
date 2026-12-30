@@ -205,8 +205,8 @@ function chaptersPage(){
   CHAPTERS.forEach((c,i)=>{const part=chPart(c[0]);
     if(part!==last){last=part;const P=CH_PARTS[part];main.append(h('h2',{},T(P[0],P[1])),h('p',{class:'chintro'},T(P[2],P[3])),h('div',{class:'chaps'}))}
     const pic=chThumb(c[0]);
-    main.lastElementChild.append(h('a',{class:'chap',href:'#history-chapters',onclick:e=>{e.preventDefault();chapterPage(i)}},
-      pic?h('img',{src:'img/history/'+pic[0]+'-s.webp',alt:'',loading:'lazy',width:96,height:72}):h('span',{class:'cn'},num(i+1)),h('span',{},h('b',{},T(c[4],c[5])),h('small',{},T(c[2],c[3])))))});
+    main.lastElementChild.append(kept(h('a',{class:'chap',href:'#history-chapters',onclick:e=>{e.preventDefault();chapterPage(i)}},
+      pic?h('img',{src:'img/history/'+pic[0]+'-s.webp',alt:'',loading:'lazy',width:96,height:72}):h('span',{class:'cn'},num(i+1)),h('span',{},h('b',{},T(c[4],c[5])),h('small',{},T(c[2],c[3])))),chapterItem(c)))});
   main.append(h('p',{class:'fine'},T('যেখানে সংখ্যা বা ব্যাখ্যা নিয়ে ইতিহাসবিদদের মত আলাদা, সেখানে সেটা বলে দেওয়া আছে। ভুল চোখে পড়লে জানাবেন।','Where historians differ on numbers or meaning, the text says so. If you find a mistake, please tell us.')));
 }
 function chapterPage(i){

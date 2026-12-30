@@ -5,8 +5,8 @@ const ERA=[['early','ঊনবিংশ শতক ও শতকের গোড�
 const yr=y=>T(bn(String(y)),String(y)),wYears=w=>yr(w[3])+'–'+(w[4]?yr(w[4]):T('বর্তমান','present'));
 const bookHere=(t,by)=>BOOKLIST.find(b=>b[1].normalize('NFC')===t.normalize('NFC')&&b[2].normalize('NFC')===by.normalize('NFC'));
 function writerRow(w){
-  return h('a',{class:'wrow',href:'#library-writers',onclick:e=>{e.preventDefault();writerPage(w[0])}},
-    h('b',{},T(w[1],w[2])),h('span',{class:'wyr'},wYears(w)),h('small',{},T(w[5],w[11])));
+  return kept(h('a',{class:'wrow',href:'#library-writers',onclick:e=>{e.preventDefault();writerPage(w[0])}},
+    h('b',{},T(w[1],w[2])),h('span',{class:'wyr'},wYears(w)),h('small',{},T(w[5],w[11]))),writerItem(w));
 }
 function writersPage(){
   title(T('লেখক','Writers'),T('বাংলা সাহিত্যের মানুষগুলো, জীবন, আর কে কী লিখেছেন। যাঁদের বই স্বত্বমুক্ত, তাঁদের বই এখানেই পুরোটা পড়া যায়।','The people of Bangla literature, their lives and their work. Where a writer\u2019s books are out of copyright, the whole book is here to read.'));
