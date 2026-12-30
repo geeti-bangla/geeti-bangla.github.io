@@ -149,4 +149,6 @@ function guidePage(){
   main.append(h('p',{class:'note'},T('সব বই স্বত্বমুক্ত। “কিছু পাতা বাকি” মানে উইকিসংকলনে ওই বইয়ের কয়েকটি পাতা এখনো তোলা হয়নি।','Every book is out of copyright. “Some pages missing” means Wikisource has not yet finished typing in that book.')),h('p',{},h('a',{class:'more',href:'#library-story'},T('বাংলা বইয়ের ইতিহাস','The story of the Bangla book')),' · ',h('a',{class:'more',href:'#history-words'},T('সেকালের কলমে','In their own words')),' · ',h('a',{class:'more',href:'licence.html'},T('স্বত্ব ও লাইসেন্স','Rights and licence'))))}
 TABS.library[1].unshift(sub('guide',T('কী পড়ব?','What to read'),guidePage));
 TABS.library[1].splice(2,0,sub('story',T('বইয়ের ইতিহাস','Story of the book'),bookStory));
-TABS.history[1].splice(1,0,sub('words',T('সেকালের কলমে','In their own words'),oldWordsPage),sub('books',T('বইয়ের ইতিহাস','Story of the book'),bookStory));
+TABS.history[1].splice(1,0,sub('words',T('সেকালের কলমে','In their own words'),oldWordsPage));
+// the story of the book lives in the library alone; an old link to it under history still arrives
+{const r=route;route=()=>{if(location.hash==='#history-books')history.replaceState(null,'','#library-story');r()}}
