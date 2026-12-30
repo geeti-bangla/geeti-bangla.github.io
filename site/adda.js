@@ -1,10 +1,10 @@
 // ---------- আড্ডা: people talking about what they love, and the groups they make of it ----------
-// Kept by tools/inbox/Forum.gs. The section shows itself only once that answers; it is for adults, so a child's profile never sees it.
+// Kept by tools/inbox/Forum.gs. It is for adults, so a child's profile never sees it.
 const ADDA_CAT={lang:['ভাষা ও উপভাষা','Language and dialects','নৌকা'],book:['বই ও লেখক','Books and writers','বই'],song:['গান','Songs','একতারা'],past:['ইতিহাস','History','মিনার'],learn:['বাংলা শেখা','Learning Bangla','কলম'],other:['অন্য কথা','Anything else','চা']};
 const ADDA_WHY={rude:['অপমান বা ঘৃণা','Insult or hate'],unsafe:['ভয় দেখানো বা হয়রানি','Threat or harassment'],private:['কারও ব্যক্তিগত তথ্য','Someone’s private details'],spam:['বিজ্ঞাপন বা প্রতারণা','Advertising or a scam'],other:['অন্য কারণ','Another reason']};
 Object.assign(ERR,{no_links:['লিংক দেওয়া যায় না। নামটা লিখে দিন।','Links are not allowed. Write the name instead.'],no_contact:['ফোন নম্বর বা ইমেইল দেওয়া যায় না।','Phone numbers and e-mail addresses are not allowed.'],empty:['আগে কিছু লিখুন।','Write something first.'],too_long:['লেখাটি বেশি বড়। ছোট করুন।','That is too long. Shorten it.'],
   name_taken:['এই নামটি আগেই কেউ নিয়েছেন। আরেকটি দিন।','Someone already uses this name. Choose another.'],name_kept:['এই নামটি নেওয়া যায় না। আরেকটি দিন।','This name cannot be used. Choose another.'],shut:['আপনার লেখা বন্ধ রাখা হয়েছে।','You can no longer write here.'],not_in:['আগে দলে যোগ দিন।','Join the group first.'],barred:['এই দলে আপনি আর যোগ দিতে পারবেন না।','You cannot join this group again.'],group_full:['দলটি ভরে গেছে।','This group is full.'],not_found:['এটি আর নেই।','This is no longer here.'],busy:['এখন ভিড় বেশি। আবার চাপুন।','It is busy just now. Press again.'],join_first:['আগে আড্ডায় যোগ দিন।','Join আড্ডা first.'],full_today:['আজ আর লেখা নেওয়া যাচ্ছে না। কাল আবার আসুন।','No more can be taken today. Come back tomorrow.']});
-const addaChild=()=>anyMe()?.kind==='child',addaOpen=()=>!server&&!!DROP&&!!store.get('adda',0)&&!addaChild();
+const addaChild=()=>anyMe()?.kind==='child',addaOpen=()=>!server&&!!DROP&&!addaChild();
 let addaMe=null,addaMine=[],addaRooms=null,addaCat='',addaTimer=0;
 async function addaAsk(a,d={}){const c=link(),who=c&&!c.pend&&!c.trouble&&ACCOUNTS()?{id:c.cid,auth:c.auth}:{};const r=await dropSend({...who,...d,a:'f.'+a});if(r.error)throw Error(r.error);if('me'in r)addaMe=r.me;return r}
 // the hour said the Bangla way: সন্ধ্যা ৭:৪৮, never PM
@@ -104,9 +104,3 @@ function addaHome(){if(!addaOpen())return;const a=h('section',{class:'ahome'});a
 // a moderator's tab appears once the answer says who is asking
 function addaSide(){const had=TABS.adda?.[1].length;addaTabs();if(TABS.adda&&TABS.adda[1].length!==had&&location.hash.startsWith('#adda')){const s=$('#side'),x=TABS.adda[1].at(-1);s.append(h('a',{href:'#adda-'+x.id},x.name))}}
 {const r=route;route=function(){clearTimeout(addaTimer);const c=link();if(addaMe&&!c){addaMe=null;addaMine=[];addaRooms=null}addaTabs();r()}}
-// asked once a day until the answer is yes, or at once when someone comes by a link to a topic
-let addaKnock=0;
-function addaKnow(){if(addaKnock||server||!DROP||store.get('adda',0))return;addaKnock=1;
-  dropGet({}).then(d=>{store.set('addaask',new Date().toDateString());if(!(d.geeti>=3))return;store.set('adda',1);store.set('cloud',1);addaTabs();if(location.hash.startsWith('#adda')||(['','#','#home'].includes(location.hash)&&scrollY<50&&!main.contains(document.activeElement)&&!document.querySelector('dialog[open]')))route()}).catch(()=>{addaKnock=0})}
-if(location.hash.startsWith('#adda'))addaKnow();else setTimeout(()=>{if(store.get('addaask','')!==new Date().toDateString())addaKnow()},2500);
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#adda'))addaKnow()});
