@@ -1,0 +1,28 @@
+# scratch: runs this branch's site inside the real app on a virtual phone
+name: Phone check
+on: {push: {branches: [claude/phone-check]}}
+permissions: {contents: write}
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: |
+          sed -i "s#window.GEETI_REPO=.*#window.GEETI_REPO='';#" site/config.js
+          node -e "const f='mobile/capacitor.config.json',c=JSON.parse(fs.readFileSync(f));c.server={url:'http://localhost:8102/',cleartext:true};fs.writeFileSync(f,JSON.stringify(c))"
+          cd mobile && npm ci --silent && npm run sync:android && cd android && chmod +x gradlew && ./gradlew -q assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../../geeti.apk
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent playwright@1.56
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: {api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, script: bash check/run.sh}
+      - if: always()
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q --orphan claude/phone-check-shots; git rm -rqf --cached .; git add -f shots; git commit -qm "shots [skip ci]"; git push -qf origin claude/phone-check-shots
