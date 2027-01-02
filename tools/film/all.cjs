@@ -1,0 +1,17 @@
+module.exports=async({p,w,cap,go,tap,roll,type})=>{const num=async re=>{const m=(await p.innerText('#main')).match(re);if(!m)throw Error('no number '+re);return m[1]};
+p.evaluate(async()=>{const r=await addaAsk('list');addaRooms=r.rooms}).catch(()=>{});
+await w(1500);await cap('যে কোনো অক্ষরে চাপুন, শুনুন');await tap(p.locator('button',{hasText:/^ক$/}).first());await w(1500);
+await cap('যা খুশি খুঁজুন');const q=p.locator('#main input[type=search], #main form input').first();await tap(q);await type(q,'নদী');await w(500);await q.press('Enter');await w(3000);await cap('শব্দ, গান, কবিতা, বই, সব একসঙ্গে');await roll(1500,5000);await w(900);
+await cap('ধাপে ধাপে কোর্স, নিজের গতিতে');await go('learn-courses');await w(1200);await roll(900,3500);await w(600);
+await cap('যে কোনো শব্দ, মাতৃভাষীর কণ্ঠে');await go('learn-speak');const s=p.locator('#main input').first();await tap(s);await type(s,'পৃথিবী');await s.press('Enter');await p.waitForSelector('#main .row button',{timeout:15000});await w(3000);
+await cap('ছবির ভেতরে হেঁটে শিখুন');await go('learn-scene');await w(800);await roll(260,1200);await w(3200);
+await cap('১৮টি অঞ্চলের উপভাষা');await go('dialects');await w(800);await roll(700,3500);await w(800);
+await go('music-songs');await p.waitForFunction(()=>/টি গান/.test(document.querySelector('#main').innerText));const songs=await num(/([০-৯,]+)টি গান/);await cap(songs+'টি গান, ঢাকা আর কলকাতার');await w(1000);await roll(420,1800);await w(1500);await roll(1100,4000);await w(700);
+await go('library-books');const books=await num(/([০-৯,]+)টি বই/);await cap(books+'টি বই, এখানেই পড়ুন');await w(1200);await roll(800,3500);await w(300);await p.evaluate(()=>scrollTo({top:120,behavior:'smooth'}));await w(700);await tap(p.locator('#main button, #main a').filter({hasText:'হ য ব র ল'}).first());await w(2200);await roll(500,3000);await w(600);await p.evaluate(()=>document.body.classList.remove('reading'));
+await cap('বাংলার ইতিহাস, সূত্র আর আসল ছবিসহ');await go('history');await w(1000);await roll(1100,5000);await w(700);
+await go('history-chapters');await w(600);await roll(700,3000);await w(600);
+await cap('খেলতে খেলতে অনুশীলন');await go('practice');await w(800);await roll(1000,3800);await w(500);
+await cap('আড্ডা: বড়দের কথা বলার জায়গা');await go('adda-talk');await w(3200);
+await cap('ছোটদের জন্য আলাদা গীতি');await go('kids');await w(900);await roll(900,3800);await w(600);
+await cap('একটি শব্দ, একটি গান, একটি ভুল: আপনিও অবদান রাখুন');await go('me-share');await w(1000);await roll(350,1800);await w(1800);
+await cap('গীতি সবার, একটা আন্দোলন');await go('home');await w(3600);await cap('');await w(900)};
