@@ -10,7 +10,7 @@ const TOURS={
   ['পাখা','#e2487f','রং করো','Colour it in','সাদা ছবিতে নিজের রং দাও। পুরোটা রং হলে একটা তারা পাবে।','Give the white picture your own colours. Finish it and you win a star.','kids-colour'],
   ['আম','#00614a','গুনে দেখো','Count them','কয়টা আম? কয়টা নৌকা? ঠিক সংখ্যাটায় চাপো।','How many mangoes? How many boats? Tap the right number.','kids-count'],
   ['প্যাঁচা','#5b3a8c','ছড়া শোনো','Listen to a rhyme','সুকুমার রায়ের ছড়া, মানুষের গলায় পড়া। চোখ বুজে শোনো।','Sukumar Ray’s rhymes, read aloud by people. Close your eyes and listen.','kids-rhyme']]};
-const FILM={0:['tour.mp4','দুই মিনিটে পুরো গীতি','All of গীতি in two minutes'],1:['tour-kids.mp4','ছোটদের গীতি, দুই মিনিটে','গীতি for children, in two minutes']};
+const FILM={0:['tour.mp4','দুই মিনিটে পুরো গীতি','All of গীতি in two minutes'],1:['tour-kids.mp4','ছোটদের গীতি, দেড় মিনিটে','গীতি for children, in a minute and a half']};
 function tourPage(kid){kid=kid?1:0;main.replaceChildren();const f=FILM[kid];
   title(T(kid?'কীভাবে চলে':'গীতি কীভাবে ব্যবহার করবেন',kid?'How it works':'How to use গীতি'),T(kid?'ছোট একটা ভিডিও, তারপর নিজে চালিয়ে দেখো।':'দুই মিনিটের একটি ভিডিও, তারপর ছয়টি ধাপ। প্রতিটি ধাপ থেকে সরাসরি সেই পাতায় যাওয়া যায়।',kid?'A short film, then try it yourself.':'A two-minute film, then six steps. Each step takes you straight to that page.'));
   main.append(h('div',{class:'kids-switch'},h('a',{class:'kbtn'+(kid?' big':''),href:'#kids-tour'},T('ছোটদের জন্য','For children')),h('a',{class:'kbtn'+(kid?'':' big'),href:'#tour'},T('সবার জন্য','For everyone'))));
