@@ -2,21 +2,21 @@ APP NAME (30 characters at most)
 গীতি: Learn Bangla
 
 SHORT DESCRIPTION (80 at most)
-Learn Bangla free: letters, sound, dialects, 200 classic books and 29 games.
+Learn Bangla free: letters, sound, dialects, 200 classic books and 45 games.
 
 FULL DESCRIPTION
 গীতি takes you from the first Bangla letter to Bangla literature.
 
 Learn: a 13-unit course through vowels, consonants, joined letters, sounds, words, grammar, conversations and short stories. Tap anything to hear it.
-Practise: 29 short games for listening, reading, spelling and sentence building.
+Practise: 45 short games for listening, reading, spelling and sentence building.
 Dialects: compare Standard Bangla with 18 regional forms, from Sylhet and Chittagong to Rajshahi and Medinipur.
 For native speakers: proverbs, idioms, synonyms, spelling, and সাধু and চলিত prose.
 Library: 200 classics, among them গীতাঞ্জলি, দেবদাস and আনন্দমঠ.
-Listen: Tagore in his own voice, and 38 of his stories read aloud.
+Listen: Tagore in his own voice, and 60 of his stories read aloud.
 Music and history: a harmonium, taal practice, and the people, places and story of Bengal.
 A directory of 81 dictionaries, libraries, courses and archives.
 
-Use it without an account. Log in to keep your progress on every device and to share your voice, words and recordings.
+Use it without an account. Choose an ID and a password to keep your progress and lists on every device; no e-mail is needed. Anyone can contribute a voice, a word or a correction.
 
 Audio is computer-generated. Dialect spellings are approximate.
 
@@ -24,10 +24,10 @@ COPYRIGHT: © 2026 Sarker Al Hasib
 LICENCE: https://geeti-bangla.github.io/licence.html
 
 CATEGORY: Education      PRICE: Free      ADS: None
-PRIVACY POLICY: https://YOUR-ADDRESS/privacy.html
-ACCOUNT DELETION: https://YOUR-ADDRESS/privacy.html#delete
+PRIVACY POLICY: https://geeti-bangla.github.io/privacy.html
+ACCOUNT DELETION: https://geeti-bangla.github.io/privacy.html#delete
 
 DATA QUESTIONS (both stores)
-Collected only with an account, linked to the person, encrypted in transit, deletable: e-mail, name, app activity, audio, photos and files they choose to share. Not used for tracking or ads. Not sold.
+Collected only when the person opens an account with an ID, writes in আড্ডা or contributes, encrypted in transit, deletable: name, ID, lists and points (locked with their password), messages in আড্ডা, and the audio, words and area they choose to send. No e-mail address is asked for. Not used for tracking or ads. Not sold.
 User content: yes. It is reviewed before publishing, can be reported, and users can be hidden.
-Reviewers need a test account: make one and give its e-mail, password and a way to get the code.
+Reviewers need a test account: make one and give its ID and password.

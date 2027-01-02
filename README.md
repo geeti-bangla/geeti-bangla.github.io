@@ -3,7 +3,7 @@
 বাংলা, প্রথম অক্ষর থেকে সাহিত্য পর্যন্ত। Free Bangla learning for beginners, heritage speakers and native speakers.
 
 - A 13-unit course, eleven more courses with 78 short lessons, 45 practice games, a children's corner with 20 activities, a dictionary, 18 regional dialects
-- About 200 classic books, a guide to them, and a sourced history of the Bangla book, Tagore's own voice, 38 stories read aloud
+- About 200 classic books, a guide to them, and a sourced history of the Bangla book, Tagore's own voice, 60 stories read aloud
 - Harmonium and taal, a history of Bengal, a directory of 81 Bangla resources
 - Profiles, levels and rewards. Works offline once opened
 
@@ -30,4 +30,4 @@
 - Books: [bongboi](https://github.com/eedeidk/bongboi), CC BY-NC 4.0, and [Bengali Wikisource](https://bn.wikisource.org/), CC BY-SA 4.0. **Do not sell this app or add advertising while they are included.**
 - Recordings stream from Wikimedia Commons: Tagore's voice and the anthem, public domain; stories read by Tisha Mukherjee and recorded by Paramanu Sarkar, CC BY-SA 4.0; instrumentals by Paramanu Sarkar, CC BY 4.0; Sukumar Ray read by Bodhisattwa, CC BY-SA 4.0; poems from LibriVox and Titodutta.
 - Pictures: Microsoft Fluent Emoji, MIT. Icons: Lucide, ISC. Fonts: Tiro Bangla and Hind Siliguri, OFL.
-- Lesson audio is computer-generated with a Coqui VITS voice. Dialect lines are approximate. Corrections from native speakers are welcome.
+- Lesson audio is computer-generated with OmniVoice, in the voice of a Bengali woman, used with her permission. Dialect lines are approximate. Corrections from native speakers are welcome.

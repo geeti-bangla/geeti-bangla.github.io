@@ -79,7 +79,7 @@ function harmonium(){main.replaceChildren();title('Harmonium (হারমোন
   document.onkeydown=e=>{const i='awsedftgyhujk'.indexOf(e.key);if(i>=0&&row.isConnected&&!e.repeat)hit(N[i][1])}}
 function taal(){main.replaceChildren();title('Taal and tanpura (তাল)','Keep a beat while you sing. The drum sounds are synthesized.');
   const T={'Dadra, 6 beats':'ধা ধি না না তি না','Kaharba, 8 beats':'ধা গে না তি না কে ধি না','Teental, 16 beats':'ধা ধিন ধিন ধা ধা ধিন ধিন ধা ধা তিন তিন তা তা ধিন ধিন ধা'};
-  const s=h('select',{'aria-label':'Taal'},...Object.keys(T).map(k=>h('option',{},k))),bpm=h('input',{type:'range',min:60,max:220,value:120,'aria-label':'Tempo'}),lab=small('Tempo 120'),beats=h('div',{class:'chips'});let n=0;
+  const s=h('select',{'aria-label':'Taal'},...Object.keys(T).map(k=>h('option',{value:k},k))),bpm=h('input',{type:'range',min:60,max:220,value:120,'aria-label':'Tempo'}),lab=small('Tempo 120'),beats=h('div',{class:'chips'});let n=0;
   const bols=()=>T[s.value].split(' ');const draw=()=>beats.replaceChildren(...bols().map(b=>h('span',{class:'chip'},b)));
   const drum=b=>{if(/^ধ/.test(b))tone(75,.35,'sine',.6);if(!/^গে|^কে/.test(b))tone(/তি|তা/.test(b)?330:294,.14,'triangle',.28);else tone(110,.2,'sine',.4)};
   const start=()=>{stopLoop();n=0;loop=setInterval(()=>{if(!beats.isConnected)return stopLoop();const l=bols();[...beats.children].forEach((c,i)=>c.setAttribute('aria-pressed',i===n%l.length));drum(l[n%l.length]);n++},60000/bpm.value)};

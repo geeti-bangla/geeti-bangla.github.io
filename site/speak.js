@@ -29,5 +29,5 @@ const RULES=[
 ['য-ফলা আর ব-ফলা দ্বিগুণ করে','Hidden doubling','মাঝখানে থাকলে আগের বর্ণ দুবার শোনা যায়।','Inside a word, they double the letter before them.',['সত্য','বাক্য','ধন্যবাদ','শূন্য','স্বাধীন','স্বপ্ন']],
 ['ক্ষ আর জ্ঞ','ক্ষ and জ্ঞ','লেখা এক, শোনা আরেক।','Written one way, said another.',['শিক্ষা','অক্ষর','ক্ষুধা','জ্ঞান']]];
 function rulesPage(){title(T('উচ্চারণের নিয়ম','Rules of pronunciation'),T('দশটি নিয়মে বাংলার ধ্বনি। প্রতিটি শব্দ চাপুন, শুনুন, তারপর বলুন।','The sound of Bangla in ten rules. Tap each word, listen, then say it.'));speed();
-  main.append(...RULES.flatMap(([a,b,c,d,w],i)=>[h('h2',{},`${i+1}. ${T(a,b)}`),h('p',{},T(c,d)),h('div',{class:'chips'},...w.map(x=>h('button',{class:'chip bn',onclick:e=>say(x,e.currentTarget)},x)),h('button',{class:'chip',onclick:()=>playAll(w)},T('সব শুনুন','Play all')))]))}
+  main.append(...RULES.flatMap(([a,b,c,d,w],i)=>[h('h2',{},`${num(i+1)}. ${T(a,b)}`),h('p',{},T(c,d)),h('div',{class:'chips'},...w.map(x=>h('button',{class:'chip bn',onclick:e=>say(x,e.currentTarget)},x)),h('button',{class:'chip',onclick:()=>playAll(w)},T('সব শুনুন','Play all')))]))}
 TABS.learn[1].splice(2,0,sub('speak',T('যে কোনো শব্দ শুনুন','Hear any word'),speakPage),sub('rules',T('উচ্চারণের নিয়ম','Pronunciation rules'),rulesPage,[...new Set(RULES.flatMap(r=>r[4]))]));
