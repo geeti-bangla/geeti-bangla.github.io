@@ -8,7 +8,7 @@ const addaChild=()=>anyMe()?.kind==='child',addaOpen=()=>!server&&!!DROP&&!addaC
 let addaMe=null,addaMine=[],addaRooms=null,addaCat='',addaTimer=0;
 async function addaAsk(a,d={}){const c=link(),who=c&&!c.pend&&!c.trouble&&ACCOUNTS()?{id:c.cid,auth:c.auth}:{};const r=await dropSend({...who,...d,a:'f.'+a});if(r.error)throw Error(r.error);if('me'in r)addaMe=r.me;return r}
 // the hour said the Bangla way: সন্ধ্যা ৭:৪৮, never PM
-const addaHour=d=>{const H=d.getHours(),en=d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'});return ui!=='bn'?en:`${H<4?'রাত':H<6?'ভোর':H<12?'সকাল':H<15?'দুপুর':H<18?'বিকেল':H<20?'সন্ধ্যা':'রাত'} ${num(H%12||12)}:${num(String(d.getMinutes()).padStart(2,'0'))}`};
+const addaHour=d=>{const H=d.getHours(),en=d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'});return ui!=='bn'?en:`${H<4?'রাত':H<6?'ভোর':H<12?'সকাল':H<15?'দুপুর':H<18?'বিকেল':H<20?'সন্ধ্যা':'রাত'} ${num(H%12||12)}:${num(d.getMinutes()).padStart(2,num(0))}`};
 const addaTell=e=>toast(errText(e)),addaWhen=t=>{const d=new Date(t),now=new Date();return d.toDateString()===now.toDateString()?addaHour(d):d.toLocaleDateString(ui,{day:'numeric',month:'short',...(d.getFullYear()===now.getFullYear()?{}:{year:'numeric'})})};
 const addaGo=to=>{if(location.hash==='#'+to)route();else location.hash=to};
 const addaBlocked=m=>!!addaMe?.blocks?.some(b=>b.m===m);

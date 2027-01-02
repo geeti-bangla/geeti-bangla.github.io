@@ -7,6 +7,8 @@ const w={};global.window=w;
 const load=f=>{try{eval(fs.readFileSync(S+f,'utf8'))}catch(e){}};
 ['config.js','data.js','books.js','writers-data.js'].forEach(load);
 const num=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),bare=n=>n.replace(/ \((?![^)]*(?:পর্ব|ভাগ|সম্ভার|খণ্ড))[^)]*\)/,'');
+// the Bangla for names and notes kept in English in data.js
+const BNW=(()=>{const n=fs.readFileSync(S+'native.js','utf8'),m=fs.readFileSync(S+'words-bn.js','utf8');return{...new Function(n.slice(n.indexOf('const BN='),n.indexOf('\nlet ui='))+';return BN')(),...new Function(m.slice(0,m.indexOf('// end of the words'))+';return WORDS_BN')()}})(),inBn=t=>BNW[t]||t;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const page=(file,title,desc,hash,body)=>{
   const html=`<!DOCTYPE html>
@@ -43,10 +45,10 @@ if(D.vowels&&D.consonants){
 // 2. the dialects, with the same sentence said every way
 if(D.dialect&&D.dialectNames){
   const N=D.dialectNames,rows=D.dialect.slice(0,14);
-  const tbl='<h2>অঞ্চলগুলো</h2><ul class="plainlist">'+N.map(n=>`<li><b>${esc(n[1])}</b> — ${esc(n[2]||'')}</li>`).join('')+'</ul>'+
-   rows.map(r=>`<h3>${esc(r.en)}</h3><ul class="plainlist">`+
-    N.filter(n=>r.t[n[0]]).map(n=>`<li><b>${esc(n[1])}</b> <span lang="bn">${esc(r.t[n[0]])}</span></li>`).join('')+'</ul>').join('');
-  out.push(page('dialects.html','বাংলার আঞ্চলিক ভাষা',`${N.length}টি অঞ্চলের কথ্য বাংলা পাশাপাশি — চট্টগ্রাম, সিলেট, রংপুর, বরিশাল, নোয়াখালী, ময়মনসিংহ, বগুড়া আর অন্যগুলো।`,'dialects',tbl))}
+  const tbl='<h2>অঞ্চলগুলো</h2><ul class="plainlist">'+N.map(n=>`<li><b>${esc(inBn(n[1]))}</b> — ${esc(inBn(n[2]||''))}</li>`).join('')+'</ul>'+
+   rows.map(r=>`<h3>${esc(r.t.std)}</h3><ul class="plainlist">`+
+    N.filter(n=>r.t[n[0]]).map(n=>`<li><b>${esc(inBn(n[1]))}</b> <span lang="bn">${esc(r.t[n[0]])}</span></li>`).join('')+'</ul>').join('');
+  out.push(page('dialects.html','বাংলার আঞ্চলিক ভাষা',`${num(N.length-1)}টি অঞ্চলের কথ্য বাংলা পাশাপাশি — চট্টগ্রাম, সিলেট, রংপুর, বরিশাল, নোয়াখালী, ময়মনসিংহ, বগুড়া আর অন্যগুলো।`,'dialects',tbl))}
 // 3. the books
 if(w.BOOKLIST){
   const B=w.BOOKLIST;
@@ -64,7 +66,7 @@ if(w.BOOKLIST){
 // 4. the writers
 if(w.WRITERS){
   const W=w.WRITERS;
-  out.push(page('writers.html','বাংলা সাহিত্যের লেখকেরা',`${W.length} জন লেখকের জীবন ও কাজ — আখতারুজ্জামান ইলিয়াস, আহমদ ছফা, শওকত আলী, শহীদুল জহির, অদ্বৈত মল্লবর্মণ, মানিক আর অন্যরা।`,'library-writers',
+  out.push(page('writers.html','বাংলা সাহিত্যের লেখকেরা',`${num(W.length)} জন লেখকের জীবন ও কাজ — আখতারুজ্জামান ইলিয়াস, আহমদ ছফা, শওকত আলী, শহীদুল জহির, অদ্বৈত মল্লবর্মণ, মানিক আর অন্যরা।`,'library-writers',
    W.map(x=>`<article><h2 lang="bn">${esc(x[1])} <small>(${x[3]}–${x[4]||''})</small></h2>${x[7].split('\n').map(t=>`<p>${esc(t)}</p>`).join('')}<p class="fine">${x[9].map(y=>esc(y[0])+(y[1]?' ('+y[1]+')':'')).join(' · ')}</p></article>`).join('')))}
 // the chapters of history
 {const src=fs.readFileSync(S+'chapters.js','utf8'),C=new Function(src.slice(0,src.indexOf('const chPics'))+';'+fs.readFileSync(S+'chapters-more.js','utf8')+';return CHAPTERS')();
@@ -80,6 +82,7 @@ out.push(page('kids.html','ছোটদের জন্য','ছোটদের 
 <li><b>গুনে দেখো</b> — এক দুই তিন, বাংলা সংখ্যা হাতে-কলমে।</li>
 <li><b>ছবির দেশ</b> — একটা গোটা দৃশ্য, যার প্রতিটি জিনিসের নাম শোনা যায়।</li>
 <li><b>ছড়া ও গল্প</b> — পুরনো ছড়া আর গল্প, পড়ে শোনানো।</li>
+<li><b>ধাঁধা, বেলুন, ছায়া আর জোড়া মেলানো</b> — খেলতে খেলতে শব্দ আর বর্ণ চেনা।</li>
 <li><b>গান</b> — ছোটদের গান, সুরে সুরে শব্দ।</li>
 <li><b>বাবা-মায়ের জন্য</b> — কীভাবে পাশে বসে শেখাবেন, আর শিশুটি কতদূর এগোল তার হিসাব।</li>
 </ul>

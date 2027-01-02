@@ -58,8 +58,8 @@ words(){title('Words and numbers','Tap to hear.');speed();
   for(const[g,l]of Object.entries(D.words)){h2(g);main.append(grid(l.map(([b,r,m])=>card(b,pic(b),span('bn',b),small(r),small(m)))))}},
 sentences(){title('Sentence making','Bengali order is Subject → Object → Verb: "I rice eat". The verb changes with the subject and tense.');speed();
   const sel=(label,opts)=>h('select',{'aria-label':label},...opts.map((o,i)=>h('option',{value:i},o)));
-  const s=sel('Subject',D.subs.map(x=>`${x[0]} (${x[2]})`)),v=sel('Verb',D.verbs.map(x=>x.en)),o=sel('Object',[]),t=sel('Tense',['Present','Past','Future']),out=h('div',{style:'margin:12px 0'});
-  const objs=()=>{o.replaceChildren(...D.verbs[v.value].objs.map((x,i)=>h('option',{value:i},`${x[0]} (${x[1]})`)))};
+  const s=sel('Subject',D.subs.map(x=>T(x[0],`${x[0]} (${x[2]})`))),v=sel('Verb',D.verbs.map(x=>T({eat:'খাওয়া',read:'পড়া',watch:'দেখা',buy:'কেনা',write:'লেখা'}[x.en]||x.en,x.en))),o=sel('Object',[]),t=sel('Tense',['Present','Past','Future']),out=h('div',{style:'margin:12px 0'});
+  const objs=()=>{o.replaceChildren(...D.verbs[v.value].objs.map((x,i)=>h('option',{value:i},T(x[0],`${x[0]} (${x[1]})`))))};
   const draw=()=>{const sub=D.subs[s.value],vb=D.verbs[v.value],ob=vb.objs[o.value],text=`${sub[0]} ${ob[0]} ${vb.forms[s.value][t.value]}।`;
     const who=['I','You','You','He/She'][s.value],en=+t.value===1?`${who} ${vb.past}`:+t.value===2?`${who} will ${vb.en}`:`${who} ${+s.value===3?vb.en+(/(ch|sh)$/.test(vb.en)?'es':'s'):vb.en}`;
     out.replaceChildren(card(text,span('big',text),small(`${en} ${ob[1]}.`),small('Tap to hear')))};
@@ -91,7 +91,7 @@ quiz(){title('Listening quiz','Listen, then pick what you heard. 10 questions.')
     ask()}}
 ,
 voice(){title(T('কণ্ঠ','Voice'),T('অক্ষর, শব্দ আর বাক্য, সব এক কণ্ঠে, এক লয়ে। পাঠে নেই এমন শব্দ বলেন মাতৃভাষীরা।','Letters, words and sentences, all in one voice at one pace. Words outside the lessons are spoken by native speakers.'));h2(T('শুনে দেখুন','Have a listen'));main.append(voicePick(),h('div',{},btn(T('শব্দ শুনুন','Hear a word'),()=>say('স্বাধীনতা'),'alt'),btn(T('বাক্য শুনুন','Hear a sentence'),()=>say('আমার গ্রামের পাশে একটি নদী আছে।'),'alt')),h('p',{class:'fine'},T('গীতির কণ্ঠটি একজন বাঙালি নারীর কণ্ঠ থেকে, তাঁর অনুমতি নিয়ে তৈরি। প্রতিটি বাক্য আলাদা করে যাচাই করা। আপনার নিজের কণ্ঠ দিলে সেটাই আগে বাজবে।','The voice of Geeti was made from a Bengali woman’s own voice, with her permission. Every sentence was checked. If you record your own voice, yours plays first.')));
-  h2(T('নিজের কণ্ঠ রেকর্ড করুন','Record your own voice'));main.append(h('p',{},T('একজন মাতৃভাষীকে দিয়ে শব্দগুলো পড়িয়ে নিন। এই যন্ত্রে তখন তাঁর কণ্ঠই বাজবে। সবার জন্য দিতে চাইলে “গীতিতে কিছু দিন” পাতায় পাঠান।','Ask a native speaker to read the words. On this device their voice then plays instead. To give it to everyone, send it from “Give something to গীতি”.')));
+  h2(T('নিজের কণ্ঠ রেকর্ড করুন','Record your own voice'));main.append(h('p',{},T('একজন মাতৃভাষীকে দিয়ে শব্দগুলো পড়িয়ে নিন। এই যন্ত্রে তখন তাঁর কণ্ঠই বাজবে। সবার জন্য দিতে চাইলে “অবদান রাখুন” পাতায় পাঠান।','Ask a native speaker to read the words. On this device their voice then plays instead. To give it to everyone, send it from “Contribute”.')));
   const list=Object.keys(AUDIO),p=h('select',{'aria-label':'Item'},...list.map((t,i)=>h('option',{value:i},t))),st=small(''),cur=()=>list[p.value];
   const count=()=>st.textContent=T(`${list.length}টির মধ্যে ${Object.keys(mine).length}টি রেকর্ড করা`,`${Object.keys(mine).length} of ${list.length} recorded`);count();
   const saved=b=>{keep(cur(),b);setTimeout(count,400)};
@@ -114,7 +114,7 @@ const region=key=>()=>{const[name,list]=AREAS[key],ks=list.split(' ');title(name
   main.append(h('div',{class:'note'},'Learner approximations, read by a Standard Bangla voice without local tone or accent. Please confirm with a native speaker.'));
   const row=h('div',{class:'chips'}),out=h('div');
   const draw=k=>{const d=D.dialectNames.find(x=>x[0]===k);[...row.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-    out.replaceChildren(h('p',{},d[2]),...D.dialect.flatMap(p=>[h('h2',{},p.en),grid([card(p.t.std,small('Standard'),span('bn',p.t.std)),card(p.t[k],small(d[1]),span('bn',p.t[k]))])]))};
+    out.replaceChildren(h('p',{},d[2]),...D.dialect.flatMap(p=>[h('h2',{},T(p.t.std,p.en)),grid([card(p.t.std,small('Standard'),span('bn',p.t.std)),card(p.t[k],small(d[1]),span('bn',p.t[k]))])]))};
   ks.forEach(k=>row.append(h('button',{class:'chip','data-k':k,onclick:()=>draw(k)},D.dialectNames.find(x=>x[0]===k)[1])));main.append(row,out);draw(ks[0])};
 
 // Library: links to archives and original short notes; no song or poem text is copied
@@ -157,8 +157,8 @@ const TABS={
 const done=items=>items.length?Math.round(100*items.filter(t=>heard.has(t)).length/items.length):0;
 const meter=items=>h('progress',{max:100,value:done(items),'aria-label':done(items)+'% heard'});
 function route(){let[t,s]=location.hash.slice(1).split('-');if(!TABS[t])t='home';queue++;player.pause();window.speechSynthesis?.cancel();
-  const cur_=k=>k===t?{'aria-current':'page'}:{};$('#nav').replaceChildren(...Object.entries(TABS).filter(([k])=>!['uploads','voice','me','card','report','find','tour','about','native'].includes(k)).map(([k,v])=>h('a',{href:'#'+k,...cur_(k)},v[0])));
-  $('#dock').replaceChildren(...[['home','house','Home'],['learn','book-open'],['kids','flame',T('ছোটদের','Children')],...(TABS.adda?[['adda','message-circle']]:[]),['library','library'],['me','user-round','Profile']].map(([k,i,n])=>h('a',{href:'#'+k,...cur_(k)},ico(i),n||TABS[k][0])));document.body.dataset.page=t;document.body.classList.toggle('kid',t==='kids');
+  const cur_=k=>k===t?{'aria-current':'page'}:{};$('#nav').replaceChildren(...Object.entries(TABS).filter(([k])=>!['uploads','voice','me','card','report','find','tour','about','native',...(t==='kids'?['adda']:[])].includes(k)).map(([k,v])=>h('a',{href:'#'+k,...cur_(k)},v[0])));
+  $('#dock').replaceChildren(...[['home','house','Home'],['learn','book-open'],['kids','flame',T('ছোটদের','Children')],...(TABS.adda&&t!=='kids'?[['adda','message-circle']]:[]),['library','library'],['history','landmark'],['me','user-round','Profile']].map(([k,i,n])=>h('a',{href:'#'+k,...cur_(k)},ico(i),n||TABS[k][0])));document.body.dataset.page=t;document.body.classList.toggle('kid',t==='kids');
   const side=$('#side');main.replaceChildren();side.replaceChildren();
   const subs=TABS[t]?.[1],cur=subs&&(subs.find(x=>x.id===s)||subs[0]);
   side.hidden=!subs||subs.length<2;$('#layout').classList.toggle('solo',side.hidden);

@@ -1,1 +1,1 @@
-if(window.GEETI_CONTACT)document.getElementById('c').textContent=window.GEETI_CONTACT;
+if(window.GEETI_CONTACT)document.querySelectorAll('.c').forEach(e=>e.textContent=window.GEETI_CONTACT);

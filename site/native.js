@@ -118,13 +118,14 @@ sadhu:R(`তাহারা যাইতেছে|তারা যাচ্ছ�
 তাহাকে দেখিয়া আসিলাম|তাকে দেখে এলাম|I came back after seeing him
 বালকটি পড়িতেছিল|বালকটি পড়ছিল|The boy was reading
 যাহা চাহিবে তাহাই পাইবে|যা চাইবে তা-ই পাবে|You will get what you ask for`)};
-const natList=(key,head,intro,l1,l2)=>()=>{title(head,intro);const q=h('input',{type:'search',placeholder:'Search','aria-label':'Search'}),out=h('div');
+const natT=t=>ui==='en'&&NATEN[t]||t; // NATEN is in words-bn.js
+const natList=(key,head,intro,l1,l2)=>()=>{title(natT(head),intro);const q=h('input',{type:'search',placeholder:'Search','aria-label':'Search'}),out=h('div');
   const draw=()=>out.replaceChildren(...NAT[key].filter(r=>r.join(' ').toLowerCase().includes(q.value.trim().toLowerCase())).map(r=>h('button',{class:'card gap',onclick:e=>say(r[0],e.currentTarget)},span('bn',(l1||'')+r[0]),h('span',{class:'bn2'},(l2||'')+r[1]),small(r[2]))));q.oninput=draw;main.append(q,out);draw()};
-const natGames=[['nprov','প্রবাদের অর্থ',()=>Q(NAT.prov,'প্রবাদটির অর্থ কী?')],['nidiom','বাগধারার অর্থ',()=>Q(NAT.idiom,'বাগধারাটির অর্থ কী?')],['nopp','বিপরীত শব্দ',()=>Q(NAT.opp,'বিপরীত শব্দ কোনটি?')],['nsyn','সমার্থক শব্দ',()=>Q(NAT.syn.map(r=>[r[0],pickN(r[1].split(', '),1)[0]]),'সমার্থক শব্দ কোনটি?')],['none','এক কথায় প্রকাশ',()=>Q(NAT.one,'এক কথায় কী?')],
-  ['nspell','শুদ্ধ বানান',()=>pickN(NAT.spelling,10).map(r=>({ask:`কোনটি শুদ্ধ? (${r[2]})`,answer:r[0],options:shuffle([r[0],r[1]])}))],['nsadhu','সাধু থেকে চলিত',()=>Q(NAT.sadhu,'চলিত রূপ কোনটি?')]];
+const natGames=[['nprov','প্রবাদের অর্থ',()=>Q(NAT.prov,natT('প্রবাদটির অর্থ কী?'))],['nidiom','বাগধারার অর্থ',()=>Q(NAT.idiom,natT('বাগধারাটির অর্থ কী?'))],['nopp','বিপরীত শব্দ',()=>Q(NAT.opp,natT('বিপরীত শব্দ কোনটি?'))],['nsyn','সমার্থক শব্দ',()=>Q(NAT.syn.map(r=>[r[0],pickN(r[1].split(', '),1)[0]]),natT('সমার্থক শব্দ কোনটি?'))],['none','এক কথায় প্রকাশ',()=>Q(NAT.one,natT('এক কথায় কী?'))],
+  ['nspell','শুদ্ধ বানান',()=>pickN(NAT.spelling,10).map(r=>({ask:ui==='en'?`Which is correct? (${r[2]})`:'কোনটি শুদ্ধ?',answer:r[0],options:shuffle([r[0],r[1]])}))],['nsadhu','সাধু থেকে চলিত',()=>Q(NAT.sadhu,natT('চলিত রূপ কোনটি?'))]];
 TABS.native=['বাংলা চর্চা',[sub('prov','প্রবাদ',natList('prov','প্রবাদ-প্রবচন','Proverbs, their meaning in Bangla and English.')),sub('idiom','বাগধারা',natList('idiom','বাগধারা','Idioms every fluent speaker knows.')),sub('opp','বিপরীত শব্দ',natList('opp','বিপরীত শব্দ','Opposites.','','↔ ')),sub('syn','সমার্থক শব্দ',natList('syn','সমার্থক শব্দ','Synonyms, including literary ones.','','= ')),sub('one','এক কথায় প্রকাশ',natList('one','এক কথায় প্রকাশ','One word for a phrase.','','→ ')),
   sub('spelling','শুদ্ধ বানান',natList('spelling','শুদ্ধ বানান','Often misspelled words. The form marked is wrong.','','')),sub('sadhu','সাধু ও চলিত',natList('sadhu','সাধু ও চলিত ভাষা','Older formal prose beside modern usage: needed for the classics in the library.','সাধু: ','চলিত: ')),
-  ...natGames.map(([id,n,f])=>sub(id,''+n,mcq(id,n,'দশটি প্রশ্ন',f)))]];
+  ...natGames.map(([id,n,f])=>sub(id,''+n,()=>mcq(id,natT(n),'Ten questions.',f)()))]];
 
 // dictionary over everything in the app
 function dictionary(){title('Dictionary (অভিধান)','Search Bangla, romanized Bangla or English.');const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -145,6 +146,6 @@ let ui=store.get('ui',/^bn/i.test(navigator.language||'')?'bn':'en');
 const BNP=[[/^[“"](.+)[”"] Where would you hear it this way\?$/,m=>`“${m[1]}” — এভাবে কোথায় শুনবেন?`],[/^Question (\d+) of (\d+)$/,m=>`প্রশ্ন ${bn(m[1])}/${bn(m[2])}`],[/^(\d+) cards left$/,m=>`আরও ${bn(m[1])}টি কার্ড`],[/^Moves: (\d+)$/,m=>`চাল: ${bn(m[1])}`],[/^Score: (\d+)\/(\d+)$/,m=>`ফল: ${bn(m[1])}/${bn(m[2])}`],[/^(\d+) of (\d+) recorded$/,m=>`${bn(m[2])}টির মধ্যে ${bn(m[1])}টি রেকর্ড করা`],[/^(\d+) entries$/,m=>`${bn(m[1])}টি শব্দ`],[/^Added (\d+)\.(.*)$/,m=>`${bn(m[1])}টি যোগ হয়েছে।`]];
 const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const bnOf=t=>{if(BN[t])return BN[t];for(const[r,f]of BNP){const m=r.exec(t);if(m)return f(m)}};
-const tr=n=>{if(ui!=='bn')return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const t=bnOf(x.data.trim());if(t&&x.data!==t&&!x.parentElement.closest('.reader'))x.data=t}n.querySelectorAll?.('[placeholder]').forEach(e=>{const t=bnOf(e.placeholder);if(t)e.placeholder=t});if(n.placeholder&&bnOf(n.placeholder))n.placeholder=bnOf(n.placeholder)};
+const tr=n=>{if(ui!=='bn')return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const t=bnOf(x.data.trim());if(t&&x.data!==t&&!x.parentElement.closest('.reader'))x.data=t}n.querySelectorAll?.('[placeholder]').forEach(e=>{const t=bnOf(e.placeholder);if(t)e.placeholder=t});if(n.placeholder&&bnOf(n.placeholder))n.placeholder=bnOf(n.placeholder);const al=e=>{const t=bnOf(e.getAttribute('aria-label')||'');if(t)e.setAttribute('aria-label',t)};if(n.getAttribute)al(n);n.querySelectorAll?.('[aria-label]').forEach(al)};
 new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===3?tr(n.parentElement||document.body):tr(n)))).observe(document.body,{childList:true,subtree:true});
 const lang=btn(ui==='bn'?'English':'বাংলা',()=>{store.set('ui',ui==='bn'?'en':'bn');location.reload()});lang.id='lang';$('#tools').append(lang);document.documentElement.lang=ui;tr(document.body);

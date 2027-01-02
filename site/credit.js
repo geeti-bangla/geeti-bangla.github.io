@@ -57,7 +57,7 @@ async function serverGifts(){
     else out.append(h('p',{},T('এখনো কেউ কিছু দেননি — প্রথমজন আপনিই হোন।','Nobody has given anything yet — be the first.')));
     box.replaceChildren(out)}
   catch{box.replaceChildren(h('p',{},T('তালিকাটা এখন আনা গেল না।','Could not fetch the roll just now.')))}
-  main.append(h('div',{class:'wgo'},h('a',{href:'#me-share'},T('আপনিও কিছু দিন','Give something too')),
+  main.append(h('div',{class:'wgo'},h('a',{href:'#me-share'},T('অবদান রাখুন','Contribute')),
     h('a',{href:'#library-community'},T('সবার সংগ্রহ দেখুন','See what people shared'))));
 }
 async function creditPage(){
@@ -97,7 +97,7 @@ async function creditPage(){
     .catch(()=>{const r=(window.CREDIT||{}).rows||[];list.replaceChildren(...(r.length?r.map(giftRow):[h('p',{},T('খাতাটা এখন আনা গেল না। একটু পরে দেখুন।','Could not fetch the ledger just now. Try again shortly.'))]));
       if(r.length&&!C.people.length)retally(r)});
   main.append(h('div',{class:'wgo'},
-    h('a',{href:'#me-share'},T('আপনিও কিছু দিন','Give something too')),
+    h('a',{href:'#me-share'},T('অবদান রাখুন','Contribute')),
     ...(DROP?[h('a',{href:'https://drive.google.com/drive/folders/1xWbQNN6oG372VEgAQ2e42LaElVkZsGNB',target:'_blank',rel:'noopener'},T('সব কণ্ঠ গুগল ড্রাইভে','All the voices on Google Drive'))]:[]),
     h('a',{href:`https://github.com/${GREPO}/issues?q=label%3Acontribution`,target:'_blank',rel:'noopener'},T('পুরো খাতা GitHub-এ','The whole ledger on GitHub'))));
   main.append(h('p',{class:'fine'},DROP?T('গীতির ভেতর থেকে যা আসে, আগে গোপনে জমা থাকে; যাচাইয়ের পর এখানে দেখা যায়। আগের কিছু দান এসেছে GitHub থেকে।','What is sent from inside গীতি is kept private first and appears here once it has been checked. Some earlier gifts came through GitHub.'):T('দান জমা পড়ে একটি খোলা ইস্যুতে, আপনার নিজের GitHub অ্যাকাউন্ট থেকে — তাই কে কী দিয়েছেন সবাই দেখতে পান, আর কৃতিত্বও থাকে আপনারই নামে।','A gift lands as an open issue from your own GitHub account, so everyone can see who gave what, and the credit stays yours.')));

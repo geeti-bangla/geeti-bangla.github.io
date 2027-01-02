@@ -5,7 +5,7 @@ async function findHumans(w){w=nfc(w.trim());const names=Object.entries(SPK),tit
   return(await r.json()).query.pages.filter(p=>p.videoinfo).map(p=>{const i=p.videoinfo[0],mp3=(i.derivatives||[]).find(d=>/\.mp3/.test(d.src)),who=p.title.replace('File:LL-Q9610 (ben)-','').slice(0,-(w.length+5));return{who,url:mp3?mp3.src:i.url,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),lic:i.extmetadata?.LicenseShortName?.value||''}})}
 const whoName=n=>{const k=Object.keys(SPK).find(k=>SPK[k]===n);return k?T(...WHO[k]):n};
 function speakPage(){title(T('যে কোনো শব্দের উচ্চারণ','Hear any word'),T('৬৮ হাজার রেকর্ডিং, মাতৃভাষীর কণ্ঠে। একটি শব্দ লিখুন, বাংলায় বা ইংরেজি হরফে।','68,000 recordings by native speakers. Type a word, in Bangla or in English letters.'));
-  const q=h('input',{type:'search','aria-label':T('শব্দ','Word'),placeholder:'বিশ্ববিদ্যালয়, bondhu…',autocomplete:'off',autocapitalize:'off'}),strip=h('div',{class:'chips'}),out=h('div');main.append(q,strip,out);
+  const q=h('input',{type:'search','aria-label':T('শব্দ','Word'),placeholder:'পৃথিবী, bondhu…',autocomplete:'off',autocapitalize:'off'}),strip=h('div',{class:'chips'}),out=h('div');main.append(q,strip,out);
   const show=async w=>{if(!w)return;out.replaceChildren(h('p',{class:'word'},w),h('p',{},GKB.roman(nfc(w)).replace(/\./g,'o').replace(/~/g,'̃')),small(T('খোঁজা হচ্ছে…','Looking…')));let l=[];
     try{l=await findHumans(w)}catch{l=humans(w).map(x=>({who:SPK[x[0]],url:humanUrl(w,x),page:'',lic:''}))}
     if(!out.isConnected||out.firstChild?.textContent!==w)return;out.lastChild.remove();bump('looked');
@@ -16,7 +16,7 @@ function speakPage(){title(T('যে কোনো শব্দের উচ্�
     if(l[0])playOne(l[0].url)};
   let tm;q.oninput=async()=>{const v=q.value.trim();clearTimeout(tm);if(/[a-z]/i.test(v)){await needKB();strip.replaceChildren(...GKB.suggest(v,'',6).map(w=>h('button',{class:'chip bn',onclick:()=>{q.value=w;strip.replaceChildren();show(w)}},w)))}else{strip.replaceChildren();if(v.length>1)tm=setTimeout(()=>show(v),500)}};
   q.onkeydown=e=>{if(e.key==='Enter'){const c=strip.firstChild;c?c.click():show(q.value.trim())}};
-  h2(T('শুরু করুন এগুলো দিয়ে','Try these'));main.append(h('div',{class:'chips'},...['স্বাধীনতা','বিদ্যুৎ','কৃষ্ণচূড়া','আকাঙ্ক্ষা','জ্যোৎস্না','উচ্ছ্বাস','ব্রহ্মপুত্র','সন্ধ্যা'].map(w=>h('button',{class:'chip bn',onclick:()=>{q.value=w;strip.replaceChildren();show(w);scrollTo(0,0)}},w))))}
+  h2(T('শুরু করুন এগুলো দিয়ে','Try these'));main.append(h('div',{class:'chips'},...['ভালোবাসা','বিদ্যুৎ','পৃথিবী','আকাঙ্ক্ষা','বৃষ্টি','উচ্ছ্বাস','বসন্ত','সন্ধ্যা'].map(w=>h('button',{class:'chip bn',onclick:()=>{q.value=w;strip.replaceChildren();show(w);scrollTo(0,0)}},w))))}
 const RULES=[
 ['অ কখনো “ô”, কখনো “o”','The plain vowel is sometimes “ô”, sometimes “o”','পরে ই বা উ থাকলে অ হয়ে যায় ও-এর মতো।','Before a syllable with i or u, ô closes to o.',['ঘর','কলা','ঘড়ি','গরু','নদী','কঠিন']],
 ['শব্দের শেষে অ প্রায়ই চুপ','The last plain vowel is usually silent','কিন্তু যুক্তবর্ণের পরে শোনা যায়।','But you hear it after joined letters.',['হাত','কান','রক্ত','শব্দ','গল্প','কষ্ট']],
@@ -29,5 +29,5 @@ const RULES=[
 ['য-ফলা আর ব-ফলা দ্বিগুণ করে','Hidden doubling','মাঝখানে থাকলে আগের বর্ণ দুবার শোনা যায়।','Inside a word, they double the letter before them.',['সত্য','বাক্য','ধন্যবাদ','শূন্য','স্বাধীন','স্বপ্ন']],
 ['ক্ষ আর জ্ঞ','ক্ষ and জ্ঞ','লেখা এক, শোনা আরেক।','Written one way, said another.',['শিক্ষা','অক্ষর','ক্ষুধা','জ্ঞান']]];
 function rulesPage(){title(T('উচ্চারণের নিয়ম','Rules of pronunciation'),T('দশটি নিয়মে বাংলার ধ্বনি। প্রতিটি শব্দ চাপুন, শুনুন, তারপর বলুন।','The sound of Bangla in ten rules. Tap each word, listen, then say it.'));speed();
-  main.append(...RULES.flatMap(([a,b,c,d,w],i)=>[h('h2',{},`${i+1}. ${T(a,b)}`),h('p',{},T(c,d)),h('div',{class:'chips'},...w.map(x=>h('button',{class:'chip bn',onclick:e=>say(x,e.currentTarget)},x)),h('button',{class:'chip',onclick:()=>playAll(w)},T('সব শুনুন','Play all')))]))}
+  main.append(...RULES.flatMap(([a,b,c,d,w],i)=>[h('h2',{},`${num(i+1)}. ${T(a,b)}`),h('p',{},T(c,d)),h('div',{class:'chips'},...w.map(x=>h('button',{class:'chip bn',onclick:e=>say(x,e.currentTarget)},x)),h('button',{class:'chip',onclick:()=>playAll(w)},T('সব শুনুন','Play all')))]))}
 TABS.learn[1].splice(2,0,sub('speak',T('যে কোনো শব্দ শুনুন','Hear any word'),speakPage),sub('rules',T('উচ্চারণের নিয়ম','Pronunciation rules'),rulesPage,[...new Set(RULES.flatMap(r=>r[4]))]));

@@ -5,7 +5,7 @@ UA='geeti-bangla/1.0 (library build; github.com/geeti-bangla/geeti-bangla.github
 CATS=['Category:Bengali-language songs','Category:Songs of Rabindranath Tagore','Category:Nazrul geeti',
  'Category:Music of Bangladesh','Category:Music of Bengal','Category:Baul songs','Category:Bengali folk music',
  'Category:Gramophone records of India','Category:Audio files of music of India','Category:Bengali-language audio files',
- 'Category:Kirtan','Category:Shyama Sangeet','Category:Audio files of songs']
+ 'Category:Kirtan','Category:Shyama Sangeet']
 SEARCH=['রবীন্দ্রসংগীত','নজরুলগীতি','বাউল','ভাটিয়ালি','কীর্তন','শ্যামাসঙ্গীত','লালন','পল্লীগীতি','আব্বাসউদ্দীন','যূথিকা রায়']
 def api(**p):
     p.update(format='json',formatversion='2')
@@ -51,6 +51,8 @@ for i in range(0,len(titles),50):
         art=re.sub(r'\s+',' ',art)[:60]
         ttl=re.sub(r'<[^>]+>','',em.get('ObjectName',{}).get('value') or '').strip() or re.sub(AUD,'',p['title'][5:])
         ttl=unicodedata.normalize('NFC',re.sub(r'\s+',' ',ttl))[:70]
+        # this list stands under "Tagore in his own voice", so nothing else may join it
+        if name.startswith('LL-Q') or not re.search('[\u0980-\u09ff]',ttl) or not re.search('রবীন্দ্রনাথ|Rabindranath|Tagore',art):continue
         md=hashlib.md5(name.encode()).hexdigest()
         rows.append(['voice',ttl,art or 'Commons',name,md[0]+'/'+md[:2],'PD' if 'public' in lic.lower() or 'pd' in lic.lower()[:3] else lic[:14],'C'])
         seen.add(name)
